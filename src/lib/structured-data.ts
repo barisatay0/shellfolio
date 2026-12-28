@@ -3,7 +3,7 @@ import { jobs, schools } from "../content/experience";
 import { projects } from "../content/projects";
 import { skills } from "../content/skills";
 import type { Project } from "../content/types";
-import type { Lang } from "../i18n";
+import { useTranslations, type Lang } from "../i18n";
 import {
   absolute,
   metaOf,
@@ -17,17 +17,25 @@ const personId = absolute("/#person");
 const websiteId = absolute("/#website");
 const author = { "@id": personId };
 
+/** People also search for the name without its Turkish letters. */
+const latin = (text: string) =>
+  text.replaceAll("ı", "i").normalize("NFD").replace(/\p{M}/gu, "");
+
 function person(lang: Lang, photo: string) {
   return {
     "@type": "Person",
     "@id": personId,
     name: site.name,
-    alternateName: site.alias,
+    alternateName: [...new Set([site.alias, latin(site.name)])],
     url: absolute("/"),
     image: absolute(photo),
     email: `mailto:${site.email}`,
     jobTitle: jobs[0]?.role[lang],
     description: site.bio[lang],
+    // Tells the search engine which person of this name it is.
+    disambiguatingDescription: `${site.role[lang]}, ${site.location[lang]}`,
+    homeLocation: { "@type": "Place", name: site.location[lang] },
+    knowsLanguage: ["tr", "en"],
     worksFor: { "@type": "Organization", name: site.employer[lang] },
     affiliation: schools.map((school) => ({
       "@type": "CollegeOrUniversity",
@@ -38,14 +46,17 @@ function person(lang: Lang, photo: string) {
   };
 }
 
+function typeOf({ appCategory, links }: Project) {
+  if (!appCategory) return "SoftwareSourceCode";
+  if (appCategory === "GameApplication")
+    return ["VideoGame", "SoftwareApplication"];
+  return links.site ? "WebApplication" : "SoftwareApplication";
+}
+
 function software(project: Project, lang: Lang, page: Page) {
   const { links } = project;
   return {
-    "@type": !project.appCategory
-      ? "SoftwareSourceCode"
-      : links.site
-        ? "WebApplication"
-        : "SoftwareApplication",
+    "@type": typeOf(project),
     "@id": `${absolute(projectPath(project, "en"))}#software`,
     name: project.name,
     description: project.summary[lang],
@@ -53,6 +64,25 @@ function software(project: Project, lang: Lang, page: Page) {
     mainEntityOfPage: absolute(pathOf(page, lang)),
     image: absolute(ogPath(page, lang)),
     author,
+    creativeWorkStatus: useTranslations(lang)(`status.${project.status}`),
+    keywords: project.stack.join(", "),
+    screenshot: project.screens?.map(({ src, alt }) => ({
+      "@type": "ImageObject",
+      contentUrl: absolute(src.src),
+      caption: alt[lang],
+    })),
+    subjectOf: project.video && {
+      "@type": "VideoObject",
+      name: project.name,
+      description: project.video.label[lang],
+      thumbnailUrl: absolute(ogPath(page, lang)),
+      contentUrl: absolute(project.video.src),
+      uploadDate: `${project.video.date}T00:00:00Z`,
+    },
+    ...(project.free && {
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    }),
     ...(project.appCategory
       ? {
           applicationCategory: project.appCategory,

@@ -24,10 +24,14 @@ const live = status === "live" || status === "alpha";
     <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
     {t(`status.${status}`)}
   </span>
-  {project.private && (
+  <span class="inline-flex items-center gap-1 whitespace-nowrap text-muted">
+    <Icon name={project.source === "open" ? "code" : "lock"} size={14} />
+    {t(`source.${project.source}`)}
+  </span>
+  {project.commercial && (
     <span class="inline-flex items-center gap-1 whitespace-nowrap text-muted">
-      <Icon name="lock" size={14} />
-      {t("project.private")}
+      <Icon name="tag" size={14} />
+      {t("project.commercial")}
     </span>
   )}
 </span>

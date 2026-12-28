@@ -5,7 +5,6 @@ import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
 import ProjectCover from "../components/ProjectCover.astro";
 import Section from "../components/Section.astro";
-import Status from "../components/Status.astro";
 import Tags from "../components/Tags.astro";
 import { site } from "../config/site";
 import { projects } from "../content/projects";
@@ -26,15 +25,41 @@ const next = projects[(projects.indexOf(project) + 1) % projects.length]!;
 const poster =
   video && cover && (await getImage({ src: cover.src, format: "webp" }));
 
+// Without a link to open, the page explains why.
+const { status, source, commercial, updates } = project;
+const notice =
+  !Object.keys(links).length &&
+  [
+    t(
+      status === "building"
+        ? "notice.building"
+        : updates
+          ? "notice.updated"
+          : "notice.finished",
+    ),
+    t(
+      source === "private"
+        ? "notice.private"
+        : commercial
+          ? "notice.commercial"
+          : "notice.closed",
+    ),
+  ].join(" ");
+
 const facts = [
+  {
+    name: t("project.source"),
+    value: [
+      t(`source.${source}`),
+      commercial && t("project.commercial").toLocaleLowerCase(lang),
+    ]
+      .filter(Boolean)
+      .join(", "),
+  },
+  { name: t("project.updates"), value: updates && t(`updates.${updates}`) },
   { name: t("project.since"), value: project.since },
   { name: t("project.platforms"), value: project.platforms?.[lang] },
-  {
-    name: t("project.license"),
-    value:
-      project.license ??
-      (links.source || project.private ? undefined : t("project.closed")),
-  },
+  { name: t("project.license"), value: project.license },
 ].filter((fact) => fact.value);
 ---
 
@@ -80,7 +105,7 @@ const facts = [
           {t("action.source")}
         </Button>
       )}
-      {project.private && (
+      {notice && (
         <Button
           href={`mailto:${site.email}?subject=${encodeURIComponent(project.name)}`}
           icon="mail"
@@ -91,14 +116,10 @@ const facts = [
         </Button>
       )}
     </div>
-    {project.private && (
+    {notice && (
       <p class="mt-5 flex max-w-2xl items-start gap-2.5 text-muted">
         <Icon name="lock" size={18} class="mt-1" />
-        {t(
-          project.status === "finished"
-            ? "project.privateFinished"
-            : "project.privateBuilding",
-        )}
+        {notice}
       </p>
     )}
   </header>
@@ -143,9 +164,7 @@ const facts = [
       <dl class="mt-3 divide-y divide-line border-y border-line">
         <div class="flex justify-between gap-4 py-2.5">
           <dt class="text-muted">{t("project.status")}</dt>
-          <dd class="text-right">
-            <Status project={project} lang={lang} />
-          </dd>
+          <dd class="text-right font-medium">{t(`status.${status}`)}</dd>
         </div>
         {facts.map(({ name, value }) => (
           <div class="flex justify-between gap-4 py-2.5">
