@@ -1,0 +1,134 @@
+---
+import Button from "../components/Button.astro";
+import CopyEmail from "../components/CopyEmail.astro";
+import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Section from "../components/Section.astro";
+import Tags from "../components/Tags.astro";
+import { site } from "../config/site";
+import { jobs } from "../content/experience";
+import { projects } from "../content/projects";
+import { skills } from "../content/skills";
+import { useTranslations, type Lang } from "../i18n";
+import { pathOf } from "../lib/routes";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const job = jobs[0];
+---
+
+<section>
+  <p class="font-mono text-sm text-muted sm:text-base" aria-hidden="true">
+    <span class="text-accent">
+      {site.alias}@{site.host}
+    </span>
+    :~$ whoami
+  </p>
+  <h1 class="caret mt-3 font-mono text-[clamp(2.5rem,11vw,5.5rem)] leading-[1.05] font-bold tracking-tighter">
+    {site.name}
+  </h1>
+  <p class="mt-6 max-w-3xl text-xl leading-snug font-medium text-balance sm:text-3xl sm:leading-tight">
+    {site.headline[lang]}
+  </p>
+  <p class="mt-5 max-w-2xl text-lg text-muted">{site.bio[lang]}</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <Button href={`mailto:${site.email}`} icon="mail" lang={lang} primary>
+      {t("action.email")}
+    </Button>
+    {site.resume && (
+      <Button href={site.resume} icon="file-text" lang={lang}>
+        {t("action.resume")}
+      </Button>
+    )}
+    <Button href={site.socials.github} icon="github" lang={lang}>
+      GitHub
+    </Button>
+    <Button href={site.socials.linkedin} icon="linkedin" lang={lang}>
+      LinkedIn
+    </Button>
+  </div>
+  <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-muted">
+    <li class="flex items-center gap-2">
+      <Icon name="briefcase" size={16} />
+      {job && `${job.role[lang]}, ${job.company[lang]}`}
+    </li>
+    <li class="flex items-center gap-2">
+      <Icon name="map-pin" size={16} />
+      {site.location[lang]}
+    </li>
+  </ul>
+</section>
+
+<Section
+  title={t("home.projects")}
+  more={{
+    href: pathOf({ id: "projects" }, lang),
+    label: t("home.allProjects"),
+  }}
+>
+  <div class="grid gap-5 md:grid-cols-2">
+    {projects.slice(0, 5).map((project, index) => (
+      <ProjectCard project={project} lang={lang} featured={index === 0} />
+    ))}
+  </div>
+</Section>
+
+{job && (
+  <Section
+    title={t("home.work")}
+    more={{
+      href: pathOf({ id: "experience" }, lang),
+      label: t("home.allWork"),
+    }}
+  >
+    <div class="card grid gap-6 p-5 sm:p-8 md:grid-cols-[1fr_1.2fr] md:gap-10">
+      <div>
+        <h3 class="text-xl font-semibold">{job.role[lang]}</h3>
+        <p class="mt-1 text-lg">{job.company[lang]}</p>
+        <p class="mt-1 text-muted">{job.period[lang]}</p>
+        <Tags items={job.stack.slice(0, 8)} class="mt-5" />
+      </div>
+      {job.product && (
+        <div class="border-line max-md:border-t max-md:pt-6 md:border-l md:pl-10">
+          <div class="flex items-center gap-3">
+            <Logo src={job.product.logo} size={44} />
+            <p class="text-lg font-semibold">{job.product.name}</p>
+          </div>
+          <p class="mt-3 text-muted">{job.product.text[lang]}</p>
+        </div>
+      )}
+    </div>
+  </Section>
+)}
+
+<Section
+  title={t("home.skills")}
+  more={{ href: pathOf({ id: "skills" }, lang), label: t("home.allSkills") }}
+>
+  <dl class="divide-y divide-line border-y border-line">
+    {skills.slice(0, 5).map((group) => (
+      <div class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+        <dt class="font-medium">{group.title[lang]}</dt>
+        <dd class="text-muted">{group.items.join(", ")}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<section class="mt-16 rounded-xl bg-[#0f3d22] p-6 text-white [color-scheme:dark] sm:mt-24 sm:p-10">
+  <h2 class="font-mono text-2xl font-bold tracking-tight sm:text-3xl">
+    {t("home.contact")}
+  </h2>
+  <p class="mt-3 max-w-xl text-lg text-white/85">{t("home.contactText")}</p>
+  <div class="mt-6 flex flex-wrap gap-3 text-ink">
+    <Button href={`mailto:${site.email}`} icon="mail" lang={lang} primary>
+      {site.email}
+    </Button>
+    <CopyEmail lang={lang} />
+  </div>
+</section>

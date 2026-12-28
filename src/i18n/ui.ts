@@ -1,174 +1,168 @@
-export const languages = {
-    en: "English",
-    tr: "Türkçe",
+const en = {
+  "nav.label": "Main",
+  "nav.home": "Home",
+  "nav.projects": "Projects",
+  "nav.experience": "Experience",
+  "nav.skills": "Skills",
+  "nav.skip": "Skip to content",
+  "nav.breadcrumb": "Breadcrumb",
+  "nav.language": "Language",
+  "nav.theme": "Switch between light and dark",
+
+  "action.email": "Email me",
+  "action.copyEmail": "Copy address",
+  "action.copied": "Copied",
+  "action.resume": "Résumé (PDF)",
+  "action.visit": "Open {name}",
+  "action.docs": "Read the docs",
+  "action.ask": "Ask me about it",
+  "action.source": "Source code",
+  "action.details": "How it works",
+  "action.newTab": "(opens in a new tab)",
+
+  "palette.open": "Search",
+  "palette.title": "Search the site",
+  "palette.placeholder": "Page, project or action",
+  "palette.empty": "Nothing matches that.",
+  "palette.theme": "Switch light / dark",
+  "palette.pages": "Page",
+  "palette.projects": "Project",
+  "palette.actions": "Action",
+
+  "home.projects": "Selected projects",
+  "home.allProjects": "All projects",
+  "home.work": "Day job",
+  "home.allWork": "Experience and education",
+  "home.skills": "What I work with",
+  "home.allSkills": "All skills, and where I used them",
+  "home.contact": "Have something to build?",
+  "home.contactText":
+    "Write to me about a role, a project or one of the tools here. Turkish or English, both are fine.",
+
+  "projects.title": "Projects",
+  "projects.lead":
+    "Products, games and open-source tools I built, the most interesting ones first.",
+  "project.highlights": "What it does",
+  "project.stack": "Built with",
+  "project.facts": "At a glance",
+  "project.status": "Status",
+  "project.since": "Since",
+  "project.license": "License",
+  "project.platforms": "Runs on",
+  "project.screens": "Screenshots",
+  "project.next": "Next project",
+  "status.live": "Live",
+  "status.alpha": "Live, in alpha",
+  "status.maintained": "Maintained",
+  "status.building": "In development",
+  "status.finished": "Finished",
+  "project.private": "Private",
+  "project.privateBuilding":
+    "I am still building this one. The code is private and it is not out yet, so there is nothing to open for now.",
+  "project.privateFinished":
+    "This one is finished, but the code is private and it is not published yet.",
+  "project.closed": "Closed source",
+
+  "experience.title": "Experience",
+  "experience.lead": "Where I work, what I build there and what I studied.",
+  "experience.product": "What I work on",
+  "experience.education": "Education",
+
+  "skills.title": "Skills",
+  "skills.lead":
+    "The tools I work with. Where one appears in a project or a job on this site, it links there.",
+
+  "notFound.title": "Page not found",
+  "notFound.text":
+    "Nothing lives at this address. It may have moved in the redesign.",
+  "notFound.home": "Go to the home page",
+
+  "footer.source": "Source of this site",
 };
 
-export const defaultLang = "en";
+export type UiKey = keyof typeof en;
 
-export const ui = {
-    en: {
-        "page.projects.title": "Projects DB",
-        "page.projects.query": "SELECT * FROM public.projects;",
-        "page.projects.subtitle": "Connected to primary database instance.",
-        "page.projects.rows": "Query returned {count} rows",
-        "page.projects.repository": "Repository",
-        "page.projects.liveDemo": "Live Demo",
+const tr: Record<UiKey, string> = {
+  "nav.label": "Ana menü",
+  "nav.home": "Ana sayfa",
+  "nav.projects": "Projeler",
+  "nav.experience": "Deneyim",
+  "nav.skills": "Yetenekler",
+  "nav.skip": "İçeriğe geç",
+  "nav.breadcrumb": "Sayfa yolu",
+  "nav.language": "Dil",
+  "nav.theme": "Açık ve koyu tema arasında geç",
 
-        "page.experience.title": "Experience Log",
-        "page.experience.query": "cat /var/log/career_history.log",
-        "page.experience.subtitle": "Reading professional timeline...",
-        "page.experience.entries": "Found {count} entries",
-        "page.experience.projectsTitle": "Key Projects / Products",
+  "action.email": "E-posta gönder",
+  "action.copyEmail": "Adresi kopyala",
+  "action.copied": "Kopyalandı",
+  "action.resume": "Özgeçmiş (PDF)",
+  "action.visit": "{name} sitesini aç",
+  "action.docs": "Belgeleri oku",
+  "action.ask": "Bana sorun",
+  "action.source": "Kaynak kod",
+  "action.details": "Nasıl çalışıyor",
+  "action.newTab": "(yeni sekmede açılır)",
 
-        "page.skills.subtitle": "Technical proficiencies and tools",
-        "page.education.subtitle": "Academic background and qualifications",
+  "palette.open": "Ara",
+  "palette.title": "Sitede ara",
+  "palette.placeholder": "Sayfa, proje veya işlem",
+  "palette.empty": "Eşleşen bir şey yok.",
+  "palette.theme": "Açık / koyu temaya geç",
+  "palette.pages": "Sayfa",
+  "palette.projects": "Proje",
+  "palette.actions": "İşlem",
 
-        "table.id": "id",
-        "table.details": "project_details",
-        "table.stack": "tech_stack",
-        "table.status": "status",
-        "table.visibility": "visibility",
-        "table.year": "year",
-        "mobile.techStack": "Tech Stack",
+  "home.projects": "Seçili projeler",
+  "home.allProjects": "Tüm projeler",
+  "home.work": "İşim",
+  "home.allWork": "Deneyim ve eğitim",
+  "home.skills": "Kullandığım teknolojiler",
+  "home.allSkills": "Tüm yetenekler ve kullandığım yerler",
+  "home.contact": "Birlikte bir şey geliştirelim mi?",
+  "home.contactText":
+    "Bir iş, bir proje veya buradaki araçlardan biri için yazabilirsiniz. Türkçe ya da İngilizce fark etmez.",
 
-        "nav.dashboard": "Dashboard",
-        "nav.projects": "Projects",
-        "nav.experience": "Experience",
-        "nav.skills": "Skills",
-        "nav.education": "Education",
+  "projects.title": "Projeler",
+  "projects.lead":
+    "Geliştirdiğim ürünler, oyunlar ve açık kaynak araçlar, en ilgi çekici olandan başlayarak.",
+  "project.highlights": "Neler yapıyor",
+  "project.stack": "Kullanılan teknolojiler",
+  "project.facts": "Kısaca",
+  "project.status": "Durum",
+  "project.since": "Başlangıç",
+  "project.license": "Lisans",
+  "project.platforms": "Çalıştığı yerler",
+  "project.screens": "Ekran görüntüleri",
+  "project.next": "Sıradaki proje",
+  "status.live": "Yayında",
+  "status.alpha": "Yayında, alfa sürümü",
+  "status.maintained": "Geliştirilmeye devam ediyor",
+  "status.building": "Üzerinde çalışıyorum",
+  "status.finished": "Tamamlandı",
+  "project.private": "Gizli",
+  "project.privateBuilding":
+    "Bu projeyi hâlâ geliştiriyorum. Kodu gizli ve henüz yayında değil, bu yüzden şimdilik açılacak bir bağlantı yok.",
+  "project.privateFinished":
+    "Bu proje tamamlandı, ancak kodu gizli ve henüz yayınlanmadı.",
+  "project.closed": "Kapalı kaynak",
 
-        "layout.user": "USER: root",
-        "layout.sys": "SYS: {system}",
-        "layout.status": "STATUS:",
-        "layout.online": "ONLINE",
+  "experience.title": "Deneyim",
+  "experience.lead":
+    "Nerede çalıştığım, orada ne geliştirdiğim ve ne okuduğum.",
+  "experience.product": "Üzerinde çalıştığım ürün",
+  "experience.education": "Eğitim",
 
-        "dashboard.title": "Dashboard",
-        "dashboard.hero.greeting": "Hi, I'm",
-        "dashboard.developer": "const developer = ",
-        "dashboard.capabilities": "system_capabilities.json",
-        "dashboard.resume": "Download Resume",
-        "dashboard.contact": "Get in Touch",
-        "dashboard.status.title": "Current Status",
-        "dashboard.status.available": "Available for new opportunities",
-        "dashboard.ecosystem.title": "High-Performance Ecosystem",
-        "dashboard.ecosystem.desc": "Building scalable systems with Rust, Node.js, and modern databases.",
-        "dashboard.ecosystem.cta": "Explore full tech stack",
+  "skills.title": "Yetenekler",
+  "skills.lead":
+    "Kullandığım araçlar. Bu sitedeki bir projede veya işte geçenler oraya bağlantı verir.",
 
-        "theme.toggle": "Toggle theme",
+  "notFound.title": "Sayfa bulunamadı",
+  "notFound.text":
+    "Bu adreste bir şey yok. Yeni tasarımda yeri değişmiş olabilir.",
+  "notFound.home": "Ana sayfaya git",
 
-        "terminal.title": "Terminal",
-        "terminal.welcome": "AmogOS v1.5.0 (tty1)",
-        "terminal.hint": "Type 'help' for a list of available commands.",
-        "terminal.sr_only": "Terminal Command",
+  "footer.source": "Bu sitenin kaynak kodu",
+};
 
-        "term.querying": "Executing query on primary database node...",
-        "term.rowsAffected": "({count} rows affected)",
-        "term.help":
-            "\nAvailable commands:\n  whoami      - Display current user profile\n  neofetch    - Display system information\n  ls          - List directory contents\n  pwd         - Print name of current/working directory\n  cd          - Change the shell working directory\n  cat         - Concatenate and print files\n  echo        - Write arguments to the standard output\n  mkdir       - Make directories\n  rm          - Remove files or directories\n  history     - Display the command history list\n  ping        - Send ICMP ECHO_REQUEST to network hosts\n  date        - Display the current time and date\n  coffee      - Initiate brewing sequence\n  clear       - Clear terminal output\n  sudo        - Execute a command as superuser\n\nSupported SQL:\n  SELECT * FROM public.projects;\n",
-        "term.cdError": "cd: {dir}: Permission denied",
-        "term.pwd": "/home/{user}/projects",
-        "term.mkdirError": "mkdir: cannot create directory '{dir}': Read-only file system",
-        "term.rmError": "rm: cannot remove '{file}': Permission denied",
-        "term.date": new Date().toString(),
-        "term.catMissing": "cat: missing file operand",
-        "term.catDenied": "cat: {file}: Permission denied. Nice try, FBI.",
-        "term.catBinary":
-            "Error: Binary file projects.db matches. Use SQL to query.",
-        "term.catNoFile": "cat: {file}: No such file or directory",
-        "term.ping":
-            "PING {target} (56 data bytes)\n64 bytes from {target}: icmp_seq=1 ttl=64 time=0.042 ms\n64 bytes from {target}: icmp_seq=2 ttl=64 time=0.039 ms\n... ping terminated.",
-        "term.coffee": "HTTP Error 418: I'm a teapot. Refusing to brew coffee.",
-        "term.sudo0": "Nice try. This incident will be reported.",
-        "term.sudo1": "User 'guest' is not in the sudoers file.",
-        "term.sudo2": "Are you crazy? I'm not running that as root!",
-        "term.sudo3":
-            "Access Denied. Initiating self-destruct sequence... Just kidding.",
-        "term.sudo4":
-            "Error: Permission denied (publickey,password,keyboard-interactive).",
-        "term.notFound":
-            "bash: {cmd}: command not found. Type 'help' to see valid commands.",
-    },
-    tr: {
-        "page.projects.title": "Projeler DB",
-        "page.projects.query": "SELECT * FROM public.projects;",
-        "page.projects.subtitle": "Birincil veritabanı örneğine bağlanıldı.",
-        "page.projects.rows": "Sorgu {count} satır döndürdü",
-        "page.projects.repository": "Kaynak Kod",
-        "page.projects.liveDemo": "Canlı Önizleme",
-
-        "page.experience.title": "Deneyim Kayıtları",
-        "page.experience.query": "cat /var/log/kariyer_gecmisi.log",
-        "page.experience.subtitle": "Profesyonel zaman çizelgesi okunuyor...",
-        "page.experience.entries": "{count} kayıt bulundu",
-        "page.experience.projectsTitle": "Geliştirilen Ürünler / Projeler",
-
-        "page.skills.subtitle": "Teknik yetkinlikler ve araçlar",
-        "page.education.subtitle": "Akademik geçmiş ve nitelikler",
-
-        "table.id": "id",
-        "table.details": "proje_detaylari",
-        "table.stack": "teknoloji_yigini",
-        "table.status": "durum",
-        "table.visibility": "görünürlük",
-        "table.year": "yil",
-        "mobile.techStack": "Teknolojiler",
-
-        "nav.dashboard": "Kontrol Paneli",
-        "nav.projects": "Projeler",
-        "nav.experience": "Deneyim",
-        "nav.skills": "Yetenekler",
-        "nav.education": "Eğitim",
-
-        "layout.user": "KULLANICI: root",
-        "layout.sys": "SİSTEM: {system}",
-        "layout.status": "DURUM:",
-        "layout.online": "ÇEVRİMİÇİ",
-
-        "dashboard.title": "Kontrol Paneli",
-        "dashboard.hero.greeting": "Merhaba, ben",
-        "dashboard.developer": "const gelistirici = ",
-        "dashboard.capabilities": "sistem_yetenekleri.json",
-        "dashboard.resume": "Özgeçmişi İndir",
-        "dashboard.contact": "İletişime Geç",
-        "dashboard.status.title": "Mevcut Durum",
-        "dashboard.status.available": "Yeni fırsatlara açık",
-        "dashboard.ecosystem.title": "Yüksek Performanslı Ekosistem",
-        "dashboard.ecosystem.desc": "Rust, Node.js ve modern veritabanları ile ölçeklenebilir sistemler inşa ediyorum.",
-        "dashboard.ecosystem.cta": "Tüm teknoloji yığınını incele",
-
-        "theme.toggle": "Temayı değiştir",
-
-        "terminal.title": "Uçbirim",
-        "terminal.welcome": "AmogOS v1.5.0 (tty1)",
-        "terminal.hint": "Geçerli komutların listesi için 'help' yazın.",
-        "terminal.sr_only": "Uçbirim Komutu",
-
-        "term.querying": "Birincil veritabanı düğümünde sorgu çalıştırılıyor...",
-        "term.rowsAffected": "({count} satır etkilendi)",
-        "term.help":
-            "\nGeçerli komutlar:\n  whoami      - Geçerli kullanıcı profilini göster\n  neofetch    - Sistem bilgisini göster\n  ls          - Dizin içeriklerini listele\n  pwd         - Geçerli/çalışma dizininin adını yazdır\n  cd          - Kabuk çalışma dizinini değiştir\n  cat         - Dosyaları birleştir ve yazdır\n  echo        - Argümanları standart çıktıya yazdır\n  mkdir       - Dizinler oluştur\n  rm          - Dosyaları veya dizinleri kaldır\n  history     - Komut geçmişi listesini göster\n  ping        - Ağ sunucularına ICMP ECHO_REQUEST gönder\n  date        - Geçerli saati ve tarihi göster\n  coffee      - Kahve demleme sekansını başlat\n  clear       - Terminal çıktısını temizle\n  sudo        - Komutu superuser olarak çalıştır\n\nDesteklenen SQL:\n  SELECT * FROM public.projects;\n",
-        "term.cdError": "cd: {dir}: Erişim reddedildi",
-        "term.pwd": "/home/{user}/projeler",
-        "term.mkdirError": "mkdir: '{dir}' dizini oluşturulamıyor: Salt okunur dosya sistemi",
-        "term.rmError": "rm: '{file}' silinemiyor: Erişim reddedildi",
-        "term.date": new Date().toLocaleString("tr-TR"),
-        "term.catMissing": "cat: dosya parametresi eksik",
-        "term.catDenied": "cat: {file}: Erişim reddedildi. İyi deneme, FBI.",
-        "term.catBinary":
-            "Hata: İkili dosya projects.db ile eşleşiyor. Sorgulamak için SQL kullanın.",
-        "term.catNoFile": "cat: {file}: Böyle bir dosya ya da dizin yok",
-        "term.ping":
-            "PING {target} (56 data bytes)\n64 bytes from {target}: icmp_seq=1 ttl=64 time=0.042 ms\n64 bytes from {target}: icmp_seq=2 ttl=64 time=0.039 ms\n... ping sonlandırıldı.",
-        "term.coffee":
-            "HTTP Hatası 418: Ben bir çaydanlığım. Kahve yapmayı reddediyorum.",
-        "term.sudo0": "İyi deneme. Bu olay rapor edilecek.",
-        "term.sudo1": "'guest' kullanıcısı sudoers dosyasında değil.",
-        "term.sudo2": "Çıldırdın mı? Bunu root olarak çalıştırmam!",
-        "term.sudo3":
-            "Erişim Reddedildi. Kendini imha sekansı başlatılıyor... Şaka şaka.",
-        "term.sudo4":
-            "Hata: Erişim reddedildi (publickey,password,keyboard-interactive).",
-        "term.notFound":
-            "bash: {cmd}: komut bulunamadı. Geçerli komutları görmek için 'help' yazın.",
-    },
-} as const;
+export const ui = { en, tr };

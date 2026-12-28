@@ -1,0 +1,78 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import mono from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+import { getImage } from "astro:assets";
+import profile from "../assets/profile.jpg";
+import { site } from "../config/site";
+import { defaultLang, langs, ogLocale, type Lang } from "../i18n";
+import { absolute, metaOf, ogPath, pathOf, type Page } from "../lib/routes";
+import { structuredData } from "../lib/structured-data";
+
+interface Props {
+  page: Page;
+  lang: Lang;
+}
+
+const { page, lang } = Astro.props;
+const { title, description } = metaOf(page, lang);
+const url = absolute(pathOf(page, lang));
+const image = absolute(ogPath(page, lang));
+const photo = await getImage({ src: profile, format: "jpg" });
+const { google, bing } = site.verification;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={url} />
+{langs.map((code) => (
+  <link rel="alternate" hreflang={code} href={absolute(pathOf(page, code))} />
+))}
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href={absolute(pathOf(page, defaultLang))}
+/>
+
+<meta property="og:type" content={page.id === "home" ? "profile" : "website"} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:locale" content={ogLocale[lang]} />
+{langs
+  .filter((code) => code !== lang)
+  .map((code) => (
+    <meta property="og:locale:alternate" content={ogLocale[code]} />
+  ))}
+<meta name="twitter:card" content="summary_large_image" />
+
+{google && <meta name="google-site-verification" content={google} />}
+{bing && <meta name="msvalidate.01" content={bing} />}
+
+<link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(structuredData(page, lang, photo.src)).replace(
+    /</g,
+    "\\u003c",
+  )}
+/>
+{
+  /* These scripts only exist on Vercel's servers. */
+  process.env.VERCEL && (
+    <>
+      <Analytics />
+      <SpeedInsights />
+    </>
+  )
+}

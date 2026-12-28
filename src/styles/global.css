@@ -1,68 +1,147 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Only the subsets that English and Turkish need. */
+@font-face {
+  font-family: "Geist";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF,
+    U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF,
+    U+20A0-20AB, U+20AD-20C0;
+}
 
+/* Each color holds its light and dark value, so markup needs no `dark:` classes. */
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: light-dark(#fafcfa, #0a0f0c);
+  --color-panel: light-dark(#ffffff, #101712);
+  --color-raised: light-dark(#eef4ef, #18211b);
+  --color-line: light-dark(#d7e1d9, #243029);
+  --color-ink: light-dark(#0d1a12, #e8efea);
+  --color-muted: light-dark(#4b5c51, #a0b0a5);
+  --color-accent: light-dark(#12713a, #4ade80);
+  --color-on-accent: light-dark(#ffffff, #06210f);
+  /* Always light: some project logos are drawn in dark lines. */
+  --color-tile: #eef3ef;
+
+  --breakpoint-xs: 26rem;
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@view-transition {
+  navigation: auto;
 }
 
 @layer base {
   html {
-    @apply antialiased scroll-smooth;
+    @apply scroll-pt-28 scroll-smooth bg-paper text-ink antialiased lg:scroll-pt-8;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  body {
+    @apply min-h-dvh font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent text-on-accent;
   }
 }
 
-* {
-  -webkit-overflow-scrolling: touch;
+@utility card {
+  @apply rounded-xl border border-line bg-panel;
 }
 
-/* Sleek Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* The graph paper behind the page, fading out below the first screen. */
+@utility graph-paper {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 45%), transparent);
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+@utility caret {
+  &::after {
+    content: "";
+    @apply ml-[0.12em] inline-block h-[0.78em] w-[0.5em] bg-accent;
+    animation: blink 1.2s steps(1) infinite;
+  }
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 8px;
-  transition: background 0.3s ease;
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
-}
-
-.dark .custom-scrollbar {
-  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
-}
-
-/* Utilities for glassmorphism and animations */
-.glass-panel {
-  @apply bg-white/75 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] backdrop-blur-md rounded-2xl shadow-sm dark:shadow-none transition-all;
-}
-
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600 dark:from-slate-100 dark:to-slate-400;
-}
-
-.glow-effect {
-  box-shadow: 0 0 40px -10px rgba(34, 197, 94, 0.15);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

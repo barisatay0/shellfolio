@@ -1,0 +1,29 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../content/projects";
+import { useTranslations, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<PageHeader title={t("projects.title")} lead={t("projects.lead")} />
+<h2 class="sr-only">{t("home.allProjects")}</h2>
+<div class="grid gap-5 md:grid-cols-2">
+  {projects.map((project, index) => (
+    <ProjectCard
+      project={project}
+      lang={lang}
+      featured={
+        index === 0 ||
+        (index === projects.length - 1 && projects.length % 2 === 0)
+      }
+      priority={index === 0}
+    />
+  ))}
+</div>

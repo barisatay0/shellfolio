@@ -1,0 +1,54 @@
+---
+import { Image, Picture } from "astro:assets";
+import type { Project } from "../content/types";
+import type { Lang } from "../i18n";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  sizes: string;
+  /** For the picture that is visible as soon as the page opens. */
+  priority?: boolean;
+  /** Cards already name the project, so their picture stays silent. */
+  decorative?: boolean;
+  class?: string;
+}
+
+const {
+  project,
+  lang,
+  sizes,
+  priority = false,
+  decorative = false,
+} = Astro.props;
+const picture = project.cover ?? project.screens?.[0];
+---
+
+<div class:list={["overflow-hidden bg-tile", Astro.props.class]}>
+  {picture ? (
+    <Picture
+      src={picture.src}
+      alt={decorative ? "" : picture.alt[lang]}
+      formats={["avif"]}
+      fallbackFormat="webp"
+      widths={[400, 640, 960, 1200].filter(
+        (width) => width <= picture.src.width,
+      )}
+      sizes={sizes}
+      priority={priority}
+      pictureAttributes={{ class: "contents" }}
+      class="size-full object-cover object-top"
+    />
+  ) : (
+    project.logo && (
+      <Image
+        src={project.logo}
+        alt=""
+        width={280}
+        height={280}
+        densities={[1, 2]}
+        class="mx-auto h-full w-auto object-contain p-6"
+      />
+    )
+  )}
+</div>

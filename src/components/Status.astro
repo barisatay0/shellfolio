@@ -1,0 +1,33 @@
+---
+import type { Project } from "../content/types";
+import Icon from "./Icon.astro";
+import { useTranslations, type Lang } from "../i18n";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const { status } = project;
+const t = useTranslations(lang);
+const live = status === "live" || status === "alpha";
+---
+
+<span
+  class:list={[
+    "inline-flex flex-wrap items-center gap-x-2.5 text-sm font-medium in-[dd]:justify-end",
+    live ? "text-accent" : "text-muted",
+  ]}
+>
+  <span class="inline-flex items-center gap-2 whitespace-nowrap">
+    <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
+    {t(`status.${status}`)}
+  </span>
+  {project.private && (
+    <span class="inline-flex items-center gap-1 whitespace-nowrap text-muted">
+      <Icon name="lock" size={14} />
+      {t("project.private")}
+    </span>
+  )}
+</span>

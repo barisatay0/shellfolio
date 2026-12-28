@@ -1,0 +1,72 @@
+---
+import Button from "../components/Button.astro";
+import Gallery from "../components/Gallery.astro";
+import Logo from "../components/Logo.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import Tags from "../components/Tags.astro";
+import { jobs, schools } from "../content/experience";
+import { useTranslations, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<PageHeader title={t("experience.title")} lead={t("experience.lead")} />
+
+<div class="space-y-14">
+  {jobs.map((job) => (
+    <article>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 class="text-2xl font-semibold">
+          {job.role[lang]}, {job.company[lang]}
+        </h2>
+        <p class="text-muted">{job.period[lang]}</p>
+      </div>
+      <p class="mt-1 text-muted">{job.kind[lang]}</p>
+      <ul class="mt-6 max-w-3xl list-disc space-y-3 pl-5 text-lg marker:text-accent">
+        {job.points.map((point) => (
+          <li class="pl-1">{point[lang]}</li>
+        ))}
+      </ul>
+      <Tags items={job.stack} class="mt-7" />
+
+      {job.product && (
+        <section class="card mt-10 p-5 sm:p-8">
+          <p class="text-muted">{t("experience.product")}</p>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <Logo src={job.product.logo} size={52} />
+              <h3 class="text-xl font-semibold">{job.product.name}</h3>
+            </div>
+            <Button href={job.product.url} icon="globe" lang={lang}>
+              {new URL(job.product.url).host}
+            </Button>
+          </div>
+          <p class="mt-4 mb-6 max-w-3xl text-lg text-muted">
+            {job.product.text[lang]}
+          </p>
+          <Gallery images={job.product.screens} lang={lang} />
+        </section>
+      )}
+    </article>
+  ))}
+</div>
+
+<Section title={t("experience.education")} id="education">
+  <ul class="divide-y divide-line border-y border-line">
+    {schools.map((school) => (
+      <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5">
+        <div>
+          <h3 class="text-lg font-semibold">{school.name[lang]}</h3>
+          <p class="mt-1 text-muted">{school.degree[lang]}</p>
+        </div>
+        <p class="text-muted">{school.period[lang]}</p>
+      </li>
+    ))}
+  </ul>
+</Section>

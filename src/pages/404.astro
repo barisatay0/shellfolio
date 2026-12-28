@@ -1,0 +1,33 @@
+---
+import Button from "../components/Button.astro";
+import { site } from "../config/site";
+import { langs, useTranslations } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { pathOf } from "../lib/routes";
+
+// A static host serves this one file for every language, so it shows them all.
+---
+
+<Base lang="en">
+  <Fragment slot="head">
+    <title>404 | {site.name}</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+  <main class="mx-auto grid min-h-dvh max-w-3xl content-center gap-12 px-4 py-16 sm:px-8">
+    <h1 class="caret font-mono text-7xl font-bold tracking-tighter sm:text-8xl">
+      404
+    </h1>
+    {langs.map((lang) => {
+      const t = useTranslations(lang);
+      return (
+        <section lang={lang}>
+          <h2 class="text-2xl font-semibold">{t("notFound.title")}</h2>
+          <p class="mt-2 mb-5 text-lg text-muted">{t("notFound.text")}</p>
+          <Button href={pathOf({ id: "home" }, lang)} icon="house" lang={lang}>
+            {t("notFound.home")}
+          </Button>
+        </section>
+      );
+    })}
+  </main>
+</Base>
