@@ -1,0 +1,125 @@
+---
+import { site } from "../config/site";
+import { langs, languages, useTranslations, type Lang } from "../i18n";
+import { metaOf, pages, pathOf } from "../lib/routes";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+interface Entry {
+  label: string;
+  kind: string;
+  href?: string;
+  /** More words that find it. */
+  words?: string;
+  /** Data attributes that scripts/site.ts reacts to. */
+  data?: Record<string, string | boolean>;
+}
+
+const entries: Entry[] = [
+  ...pages.map((page) => ({
+    label: metaOf(page, lang).name,
+    kind: t(page.id === "project" ? "palette.projects" : "palette.pages"),
+    href: pathOf(page, lang),
+    words: page.id === "project" ? page.project.stack.join(" ") : "",
+  })),
+  {
+    label: t("action.email"),
+    kind: t("palette.actions"),
+    href: `mailto:${site.email}`,
+    words: "mail contact",
+  },
+  {
+    label: t("action.copyEmail"),
+    kind: t("palette.actions"),
+    words: "mail",
+    data: { "data-copy": site.email, "data-copied": t("action.copied") },
+  },
+  ...(site.resume
+    ? [
+        {
+          label: t("action.resume"),
+          kind: t("palette.actions"),
+          href: site.resume,
+          words: "cv resume",
+        },
+      ]
+    : []),
+  { label: "GitHub", kind: t("palette.actions"), href: site.socials.github },
+  {
+    label: "LinkedIn",
+    kind: t("palette.actions"),
+    href: site.socials.linkedin,
+  },
+  {
+    label: t("palette.theme"),
+    kind: t("palette.actions"),
+    words: "theme dark light",
+    data: { "data-toggle-theme": true },
+  },
+  ...langs
+    .filter((code) => code !== lang)
+    .map((code) => ({
+      label: languages[code],
+      kind: t("nav.language"),
+      href: pathOf({ id: "home" }, code),
+      data: { "data-lang": code },
+    })),
+];
+---
+
+<dialog
+  id="palette"
+  aria-label={t("palette.title")}
+  class="mx-auto mt-[12vh] w-[min(36rem,calc(100%-2rem))] rounded-xl border border-line bg-panel text-ink shadow-2xl backdrop:bg-black/50"
+>
+  <div class="flex items-center gap-3 border-b border-line px-4 text-muted">
+    <Icon name="search" />
+    <input
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      aria-label={t("palette.title")}
+      placeholder={t("palette.placeholder")}
+      autocomplete="off"
+      spellcheck="false"
+      class="h-14 w-full bg-transparent text-ink outline-none placeholder:text-muted"
+    />
+  </div>
+  <div
+    id="palette-list"
+    role="listbox"
+    aria-label={t("palette.title")}
+    class="max-h-[50vh] overflow-y-auto p-2"
+  >
+    {entries.map(({ label, kind, href, words = "", data }, index) => {
+      const Tag = href ? "a" : "button";
+      return (
+        <Tag
+          id={`palette-${index}`}
+          role="option"
+          aria-selected="false"
+          tabindex="-1"
+          href={href}
+          type={href ? undefined : "button"}
+          data-search={`${label} ${kind} ${words}`}
+          {...data}
+          class="flex min-h-11 w-full items-center justify-between gap-4 rounded-lg px-3 text-left aria-selected:bg-raised aria-selected:text-accent [&[hidden]]:hidden"
+        >
+          <span>{label}</span>
+          <span class="text-sm text-muted">{kind}</span>
+        </Tag>
+      );
+    })}
+  </div>
+  <p data-empty hidden class="px-5 pb-5 text-muted" role="status">
+    {t("palette.empty")}
+  </p>
+</dialog>

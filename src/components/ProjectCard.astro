@@ -1,0 +1,72 @@
+---
+import type { Project } from "../content/types";
+import type { Lang } from "../i18n";
+import { projectPath } from "../lib/routes";
+import Logo from "./Logo.astro";
+import ProjectCover from "./ProjectCover.astro";
+import Status from "./Status.astro";
+import Tags from "./Tags.astro";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  /** Takes the whole row, with the picture beside the text. */
+  featured?: boolean;
+  priority?: boolean;
+}
+
+const { project, lang, featured = false, priority } = Astro.props;
+---
+
+<article
+  class:list={[
+    "group card relative flex flex-col overflow-hidden transition-colors focus-within:border-accent hover:border-accent",
+    featured && "md:col-span-2 xl:flex-row",
+  ]}
+>
+  <ProjectCover
+    project={project}
+    lang={lang}
+    decorative
+    priority={priority}
+    sizes={
+      featured
+        ? "(min-width: 1280px) 620px, (min-width: 1024px) 70vw, 95vw"
+        : "(min-width: 1280px) 520px, (min-width: 768px) 45vw, 95vw"
+    }
+    class:list={[
+      "border-line",
+      featured
+        ? "aspect-1200/630 border-b xl:w-3/5 xl:border-r xl:border-b-0"
+        : "aspect-video border-b",
+    ]}
+  />
+  <div
+    class:list={[
+      "flex flex-1 flex-col p-5 sm:p-6",
+      featured && "xl:justify-center",
+    ]}
+  >
+    <div class="flex items-center gap-3">
+      <Logo src={project.logo} icon={project.icon} size={44} />
+      <div class="min-w-0">
+        <h3 class="font-mono text-lg font-bold tracking-tight wrap-anywhere">
+          <a
+            href={projectPath(project, lang)}
+            class="outline-none group-hover:text-accent after:absolute after:inset-0"
+          >
+            {project.name}
+          </a>
+        </h3>
+        <Status project={project} lang={lang} />
+      </div>
+    </div>
+    <p class:list={["mt-4 mb-5 text-muted", featured && "text-lg"]}>
+      {project.summary[lang]}
+    </p>
+    <Tags
+      items={project.stack.slice(0, 5)}
+      class:list={[!featured && "mt-auto"]}
+    />
+  </div>
+</article>

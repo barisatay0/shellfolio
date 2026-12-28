@@ -1,7 +1,10 @@
 {
   "name": "shellfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bilingual, statically generated developer portfolio built with Astro.",
+  "license": "MIT",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -9,17 +12,30 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "ship": "vercel build --prod && vercel deploy --prebuilt --prod"
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check:links": "node scripts/check-dist.mjs --external",
+    "verify": "npm run format:check && npm run check && npm run build && npm run check:dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.1",
-    "@tailwindcss/vite": "^4.2.2",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "astro": "^6.0.8",
-    "sharp": "^0.33.0",
-    "lucide-astro": "^0.556.0",
-    "tailwindcss": "^4.2.2"
+    "@vercel/speed-insights": "^2.1.1",
+    "astro": "^7.3.8",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3"
   }
 }

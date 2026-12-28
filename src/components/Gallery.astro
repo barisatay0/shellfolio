@@ -1,0 +1,35 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { useTranslations, type Lang, type Localized } from "../i18n";
+
+interface Props {
+  images: { src: ImageMetadata; alt: Localized }[];
+  lang: Lang;
+}
+
+const { images, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul class="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fit,minmax(11rem,1fr))]">
+  {images.map(({ src, alt }) => (
+    <li>
+      <a
+        href={src.src}
+        target="_blank"
+        rel="noopener"
+        class="block overflow-hidden rounded-lg border border-line transition-colors hover:border-accent"
+      >
+        <Image
+          src={src}
+          alt={alt[lang]}
+          widths={[240, 480, 720]}
+          sizes="(min-width: 768px) 240px, 45vw"
+          class="aspect-4/3 w-full object-cover object-top"
+        />
+        <span class="sr-only">{t("action.newTab")}</span>
+      </a>
+    </li>
+  ))}
+</ul>

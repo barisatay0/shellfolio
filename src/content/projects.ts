@@ -1,175 +1,839 @@
-import type { Project, SkillGroup } from "../types";
+import type { Project } from "./types";
 
-import bedestLogo from "../assets/logo.bedest.png";
-import shellfolioLogo from "../assets/logo.shellfolio.png";
-import typenvimLogo from "../assets/logo.typenvim.png";
-import bagentsLogo from "../assets/logo.bagents.png";
+import vellroomLogo from "../assets/vellroom/logo.png";
+import vellroomCover from "../assets/vellroom/cover.png";
+import courierCover from "../assets/mersin-courier/cover.webp";
+import courierChase from "../assets/mersin-courier/chase.webp";
+import courierMarina from "../assets/mersin-courier/marina.webp";
+import courierNight from "../assets/mersin-courier/night.webp";
+import courierWinter from "../assets/mersin-courier/winter.webp";
+import courierPhone from "../assets/mersin-courier/phone.webp";
+import hearthLogo from "../assets/hearth/logo.png";
+import hearthCover from "../assets/hearth/cover.webp";
+import hearthEnergy from "../assets/hearth/energy.webp";
+import hearthRoom from "../assets/hearth/room.webp";
+import hearthDevices from "../assets/hearth/devices.webp";
+import skipLogo from "../assets/skiplazier/logo.png";
+import skipCover from "../assets/skiplazier/cover.webp";
+import officeCover from "../assets/ai-office-tycoon/cover.webp";
+import officeGarage from "../assets/ai-office-tycoon/garage.webp";
+import officeLab from "../assets/ai-office-tycoon/lab.webp";
+import officeMarket from "../assets/ai-office-tycoon/market.webp";
+import officeMoney from "../assets/ai-office-tycoon/money.webp";
+import bedestLogo from "../assets/bedest/logo.png";
+import bedestCover from "../assets/bedest/cover.png";
+import lockstepCover from "../assets/godot-lockstep-mcp/cover.png";
+import lockstepDemo from "../assets/godot-lockstep-mcp/demo.mp4?url";
+import bagentsLogo from "../assets/bagents/logo.png";
+import typenvimLogo from "../assets/typenvim/logo.png";
+import typenvimStart from "../assets/typenvim/1.png";
+import typenvimSearch from "../assets/typenvim/2.png";
+import typenvimCode from "../assets/typenvim/3.png";
+import shellfolioLogo from "../assets/shellfolio/logo.png";
+import shellfolioCover from "../assets/shellfolio/cover.png";
 
-import typenvim1 from "../assets/typenvim1.png";
-import typenvim2 from "../assets/typenvim2.png";
-import typenvim3 from "../assets/typenvim3.png";
-
-export const skills: SkillGroup[] = [
-    {
-        category: {
-            en: "Languages",
-            tr: "Programlama Dilleri",
-        },
-        items: ["TypeScript", "JavaScript", "Rust", "SQL", "Python"],
-    },
-    {
-        category: {
-            en: "Frameworks & Libraries",
-            tr: "Kütüphaneler & Framework'ler",
-        },
-        items: [
-            "Node.js", "Bun.js", "Express.js", "Elysia", "Hono",
-            "Drizzle", "Prisma", "Typeorm", "Zod", "Swagger", "OpenAPI"
-        ],
-    },
-    {
-        category: {
-            en: "Databases & Message Queues",
-            tr: "Veritabanları & Mesaj Kuyrukları",
-        },
-        items: [
-            "PostgreSQL", "TimescaleDB", "MySQL", "SQLite", "MongoDB",
-            "NoSQL", "Elasticsearch", "Redis", "RabbitMQ", "Mosquitto",
-            "Kafka", "MQTT"
-        ],
-    },
-    {
-        category: {
-            en: "Architecture & Culture",
-            tr: "Mimari & Mühendislik Kültürü",
-        },
-        items: [
-            "Microservices", "Clean Architecture", "DDD", "TDD", "OOP",
-            "Clean Code", "Design Patterns", "Agile", "Sprint",
-            "Iterations", "Peer Programming", "Distributed Systems"
-        ],
-    },
-    {
-        category: {
-            en: "Testing & Observability",
-            tr: "Test & Gözlemlenebilirlik",
-        },
-        items: [
-            "Vitest", "Jest", "Unit Test", "E2E Test", "Linting", "Eslint",
-            "Open Telemetry", "Grafana", "Loki", "Tempo", "Logging", "Monitoring"
-        ],
-    },
-    {
-        category: {
-            en: "Cloud & Devops",
-            tr: "Bulut & DevOps",
-        },
-        items: [
-            "AWS", "Docker", "Kubernetes", "CI/CD", "Git", "Github",
-            "Github Actions", "Gitlab", "Linux", "Azure", "Lambda",
-            "EC2", "S3 Compatible", "Cloudflare DNS", "Vercel",
-            "Railway", "Supabase"
-        ],
-    },
-    {
-        category: {
-            en: "AI & Automation",
-            tr: "Yapay Zeka & Otomasyon",
-        },
-        items: ["Ai Workflow", "Agents", "Claude"],
-    },
-];
-
+/** In the order they are shown: the first one is featured on the home page. */
 export const projects: Project[] = [
-    {
-        id: "01",
-        name: "bedest",
-        description: {
-            en: "A production-ready, strictly typed backend foundation built for B2B SaaS and scalable microservices. Powered by Bun, ElysiaJS, and Drizzle ORM.",
-            tr: "B2B SaaS ve ölçeklenebilir mikroservisler için üretime hazır, tip destekli backend altyapısı. Bun, ElysiaJS ve Drizzle ORM ile güçlendirildi.",
-        },
-        github: "https://github.com/bedest-hq/bedest",
-        url: "https://www.bedest.info",
-        logo: bedestLogo,
-        stack: ["Bun", "Elysia", "PostgreSQL", "Docker"],
-        status: "MAINTAINED",
-        visibility: "PUBLIC",
-        year: "2026+",
-        license: "MIT",
+  {
+    slug: "vellroom",
+    name: "Vellroom",
+    tagline: {
+      en: "listen to music together, in sync",
+      tr: "birlikte, aynı anda müzik dinleyin",
     },
-    {
-        id: "02",
-        name: "bagents",
-        description: {
-            en: "An autonomous, end-to-end software engineering orchestration engine built in Rust. Leverages multi-agent state machines, Tree-sitter AST parsing, and deterministic verification loops to autonomously resolve GitHub issues via production-ready PRs.",
-            tr: "Rust ile geliştirilmiş otonom, uçtan uca yazılım mühendisliği orkestrasyon motoru. GitHub sorunlarını üretim kalitesinde PR'lara dönüştürmek için çoklu ajan mimarisi, Tree-sitter AST analizi ve otomatik doğrulama döngüleri kullanır.",
-        },
-        github: "https://github.com/barisatay0/bagents",
-        logo: bagentsLogo,
-        stack: ["Rust", "Tokio", "Tree-sitter", "GitHub API"],
-        status: "MAINTAINED",
-        visibility: "PUBLIC",
-        year: "2026+",
-        license: "MIT",
+    logo: vellroomLogo,
+    summary: {
+      en: "Listen to music together, in sync, on every device. Paste a link, share the room, and everyone hears the same moment.",
+      tr: "Her cihazda aynı anda, birlikte müzik dinleyin. Bir bağlantı yapıştırın, odayı paylaşın; herkes şarkının aynı anını duysun.",
     },
-    {
-        id: "03",
-        name: "typenvim",
-        description: {
-            en: "A highly optimized, modular Neovim configuration built for speed and muscle memory. Features direct test mappings and fast search.",
-            tr: "Hız ve kas hafızası için oluşturulmuş, yüksek düzeyde optimize edilmiş, modüler bir Neovim yapılandırması. Doğrudan test atamaları ve hızlı arama içerir.",
+    story: [
+      {
+        en: "Vellroom turns a link into a shared listening room. Paste a song or playlist from YouTube, SoundCloud or Audius, a podcast or an audio file, send the room link, and phones and laptops play as one, across the table or across the country.",
+        tr: "Vellroom bir bağlantıyı ortak bir dinleme odasına çevirir. YouTube, SoundCloud veya Audius'tan bir şarkı ya da çalma listesi, bir podcast veya ses dosyası yapıştırıp oda bağlantısını gönderin; telefonlar ve bilgisayarlar aynı masada da farklı şehirlerde de tek bir hoparlör gibi çalar.",
+      },
+      {
+        en: "It is free, needs no account and is live at vellroom.com, with desktop apps for Windows, macOS and Linux.",
+        tr: "Ücretsizdir, hesap gerektirmez. vellroom.com adresinde yayında; Windows, macOS ve Linux için masaüstü uygulamaları da var.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Everyone in step", tr: "Herkes aynı anda" },
+        text: {
+          en: "Up to 50 devices in a room play the same song at the same moment.",
+          tr: "Bir odada 50 cihaza kadar aynı şarkı aynı anda çalar.",
         },
-        github: "https://github.com/barisatay0/typenvim",
-        logo: typenvimLogo,
-        stack: ["Lua", "Neovim"],
-        images: [typenvim1, typenvim2, typenvim3],
-        status: "MAINTAINED",
-        visibility: "PUBLIC",
-        year: "2025+",
-        license: "OSS",
-    },
-    {
-        id: "04",
-        name: "shellfolio",
-        description: {
-            en: "A high-performance, terminal-styled portfolio website built with Astro, TypeScript, and Tailwind CSS. Designed for developers who live in the command line.",
-            tr: "Astro, TypeScript ve Tailwind CSS ile oluşturulmuş, yüksek performanslı, terminal temalı portfolyo web sitesi. Komut satırında yaşayan geliştiriciler için tasarlandı.",
+      },
+      {
+        title: { en: "Music that moves with you", tr: "Sizinle gelen müzik" },
+        text: {
+          en: "Walk into another room and carry on from the exact moment on another device.",
+          tr: "Başka bir odaya geçin, başka bir cihazda tam kaldığınız andan devam edin.",
         },
-        url: "https://shellfolio-theme.vercel.app",
-        github: "https://github.com/barisatay0/shellfolio",
-        logo: shellfolioLogo,
-        stack: ["Astro", "TypeScript", "TailwindCSS"],
-        status: "UNMAINTAINED",
-        visibility: "PUBLIC",
-        year: "2026+",
-        license: "MIT",
-    },
-    {
-        id: "05",
-        name: "imap-viewer",
-        description: {
-            en: "A simple, lightweight Python application for retrieving and displaying emails using the IMAP protocol.",
-            tr: "IMAP protokolünü kullanarak e-postaları almak ve görüntülemek için basit ve hafif bir Python uygulaması.",
+      },
+      {
+        title: { en: "Live audio", tr: "Canlı ses" },
+        text: {
+          en: "Share the sound of a browser tab or the whole computer with the room.",
+          tr: "Bir tarayıcı sekmesinin ya da tüm bilgisayarın sesini odayla paylaşın.",
         },
-        github: "https://github.com/barisatay0/imap-email-viewer",
-        stack: ["Python", "IMAP"],
-        status: "UNMAINTAINED",
-        visibility: "PUBLIC",
-        year: "2024",
-        license: "OSS",
-    },
-    {
-        id: "06",
-        name: "social-media-platform",
-        description: {
-            en: "A Totally Professional Social Media Site™ where HTML, CSS, JS, and PHP coexist in chaos. Features a global chat where you can't see your own messages.",
-            tr: "HTML, CSS, JS ve PHP'nin kaos içinde bir arada yaşadığı 'Tamamen Profesyonel' bir Sosyal Medya Sitesi™. Kendi mesajlarınızı göremediğiniz bir global sohbet içerir.",
+      },
+      {
+        title: { en: "Private by default", tr: "Varsayılan olarak gizli" },
+        text: {
+          en: "Rooms are unlisted, can be locked with a passcode, and there are no ads or tracking cookies.",
+          tr: "Odalar listelenmez, parolayla kilitlenebilir; reklam ve izleme çerezi yoktur.",
         },
-        github: "https://github.com/barisatay0/Social-Media-Platform",
-        stack: ["PHP", "JavaScript", "Bootstrap"],
-        status: "UNMAINTAINED",
-        visibility: "PUBLIC",
-        year: "2024",
-        license: "OSS",
+      },
+      {
+        title: { en: "Twelve languages", tr: "On iki dil" },
+        text: {
+          en: "Including Turkish, Japanese, Hindi and right-to-left Arabic.",
+          tr: "Türkçe, Japonca, Hintçe ve sağdan sola yazılan Arapça dahil.",
+        },
+      },
+    ],
+    stack: [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Express",
+      "WebSocket",
+      "Electron",
+      "Tailwind CSS",
+    ],
+    status: "alpha",
+    since: 2026,
+    platforms: {
+      en: "Web, Windows, macOS, Linux",
+      tr: "Web, Windows, macOS, Linux",
     },
+    appCategory: "MultimediaApplication",
+    links: { site: "https://vellroom.com" },
+    cover: {
+      src: vellroomCover,
+      alt: {
+        en: "Vellroom: Listen together. Pick up anywhere. Two smiling arch-shaped characters stand side by side.",
+        tr: "Vellroom: Listen together. Pick up anywhere. Yan yana duran, gülümseyen iki kemer biçimli karakter.",
+      },
+    },
+  },
+  {
+    slug: "mersin-courier",
+    name: "Mersin Courier",
+    tagline: {
+      en: "a courier life sim set in Mersin",
+      tr: "Mersin'de geçen bir kurye oyunu",
+    },
+    icon: "gamepad",
+    summary: {
+      en: "A first-person courier and life sim on the real streets of Mersin, Türkiye. You start in debt, on a borrowed scooter.",
+      tr: "Mersin'in gerçek sokaklarında geçen, birinci şahıs bir kurye ve yaşam simülasyonu. Borçla ve şirketin scooter'ıyla başlıyorsunuz.",
+    },
+    story: [
+      {
+        en: "You are broke and back in Mersin. A courier app gives you a scooter, a phone clamped to the handlebar and a city by the sea. Pick up the order, find the door, ring the intercom, and pay your debts one delivery at a time.",
+        tr: "Paranız yok ve Mersin'e geri döndünüz. Bir kurye uygulaması size bir scooter, gidona takılı bir telefon ve deniz kenarında bir şehir veriyor. Siparişi alın, kapıyı bulun, zile basın ve borçlarınızı teslimat teslimat kapatın.",
+      },
+      {
+        en: "The city is my own, so it had to feel right: the palms along the coast road, the marina, the evening light. The streets come from OpenStreetMap and are streamed in around the player as they ride.",
+        tr: "Burası benim şehrim, bu yüzden doğru hissettirmesi gerekiyordu: sahil yolundaki palmiyeler, marina, akşam ışığı. Sokaklar OpenStreetMap'ten geliyor ve siz sürdükçe çevrenizde yükleniyor.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Real streets", tr: "Gerçek sokaklar" },
+        text: {
+          en: "The phone's navigation follows the city's real road network, one-way streets and turn restrictions included.",
+          tr: "Telefondaki navigasyon şehrin gerçek yol ağını izler; tek yönler ve dönüş yasakları dahil.",
+        },
+      },
+      {
+        title: {
+          en: "Traffic with a daily rhythm",
+          tr: "Günün ritmine uyan trafik",
+        },
+        text: {
+          en: "Taxis, dolmuş minibuses and buses follow a 24-hour density curve, and react to you.",
+          tr: "Taksiler, dolmuşlar ve otobüsler 24 saatlik bir yoğunluk eğrisini izler ve size tepki verir.",
+        },
+      },
+      {
+        title: {
+          en: "Day, night and four seasons",
+          tr: "Gece, gündüz ve dört mevsim",
+        },
+        text: {
+          en: "Rain wets the road and your visor, and the weather changes what people order.",
+          tr: "Yağmur yolu ve vizörünüzü ıslatır, mevsim insanların ne sipariş ettiğini değiştirir.",
+        },
+      },
+      {
+        title: {
+          en: "A phone you really use",
+          tr: "Gerçekten kullandığınız telefon",
+        },
+        text: {
+          en: "Orders, map, bank, messages, music, the motorcycle dealer and your next flat all live on it.",
+          tr: "Siparişler, harita, banka, mesajlar, müzik, motosiklet galerisi ve bir sonraki eviniz hep onun içinde.",
+        },
+      },
+    ],
+    stack: ["Godot", "GDScript", "Python", "OpenStreetMap"],
+    status: "building",
+    private: true,
+    since: 2026,
+    platforms: {
+      en: "Planned for PC, Android and iOS",
+      tr: "Hedef: PC, Android ve iOS",
+    },
+    appCategory: "GameApplication",
+    links: {},
+    cover: {
+      src: courierCover,
+      alt: {
+        en: "The view from the scooter: handlebar, mirrors and phone, on a street in Mersin at golden hour",
+        tr: "Scooter'dan görünüm: gün batımında bir Mersin sokağında gidon, aynalar ve telefon",
+      },
+    },
+    screens: [
+      {
+        src: courierChase,
+        alt: {
+          en: "Riding along a palm-lined boulevard in the evening sun",
+          tr: "Akşam güneşinde palmiyeli bir bulvarda sürüş",
+        },
+      },
+      {
+        src: courierMarina,
+        alt: {
+          en: "Mersin Marina from above, with rows of boats",
+          tr: "Yukarıdan Mersin Marina ve sıra sıra tekneler",
+        },
+      },
+      {
+        src: courierNight,
+        alt: {
+          en: "Waiting at a red light at night",
+          tr: "Gece kırmızı ışıkta bekleyiş",
+        },
+      },
+      {
+        src: courierWinter,
+        alt: {
+          en: "Rain drops on the visor on a grey winter day",
+          tr: "Gri bir kış gününde vizörde yağmur damlaları",
+        },
+      },
+      {
+        src: courierPhone,
+        alt: {
+          en: "The in-game phone with its apps",
+          tr: "Uygulamalarıyla oyun içi telefon",
+        },
+      },
+    ],
+    note: {
+      en: "Screenshots from the current build. Map data © OpenStreetMap contributors.",
+      tr: "Görüntüler oyunun şu anki sürümünden. Harita verisi © OpenStreetMap katkıcıları.",
+    },
+  },
+  {
+    slug: "bedest",
+    name: "Bedest",
+    tagline: {
+      en: "a multi-tenant SaaS backend on Bun",
+      tr: "Bun ile çok kiracılı SaaS backend'i",
+    },
+    logo: bedestLogo,
+    summary: {
+      en: "An open-source, strictly typed backend foundation for multi-tenant B2B SaaS, on Bun, Elysia, Drizzle and PostgreSQL.",
+      tr: "Çok kiracılı B2B SaaS için açık kaynak, tam tip güvenli backend temeli: Bun, Elysia, Drizzle ve PostgreSQL.",
+    },
+    story: [
+      {
+        en: "Every B2B product needs the same hard parts before its first real feature: tenants that can't see each other's data, sessions, roles, audit logs, storage. Bedest has them from day one, with no `any` in the code and validation on every input.",
+        tr: "Her B2B ürünün ilk gerçek özelliğinden önce aynı zor parçalara ihtiyacı var: birbirinin verisini göremeyen kiracılar, oturumlar, roller, denetim kayıtları, dosya depolama. Bedest bunları ilk günden verir; kodda `any` yoktur ve her girdi doğrulanır.",
+      },
+      {
+        en: "It grew into a small family: Bedest for SaaS, Bedest Lite for single-tenant apps, and the shared package bedest-core, all documented at bedest.info.",
+        tr: "Zamanla küçük bir aileye dönüştü: SaaS için Bedest, tek kiracılı uygulamalar için Bedest Lite ve ortak bedest-core paketi. Hepsinin belgeleri bedest.info adresinde.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Isolation in the database", tr: "Veritabanında yalıtım" },
+        text: {
+          en: "PostgreSQL row-level security guards every tenant table, and is forced even for the owner.",
+          tr: "Her kiracı tablosunu PostgreSQL satır düzeyi güvenliği korur; tablo sahibi için bile zorunludur.",
+        },
+      },
+      {
+        title: { en: "Sessions done properly", tr: "Sağlam oturumlar" },
+        text: {
+          en: "Refresh-token rotation with reuse detection, revocation, account lockout and invitations.",
+          tr: "Yeniden kullanımı fark eden refresh token rotasyonu, oturum iptali, hesap kilitleme ve davetler.",
+        },
+      },
+      {
+        title: {
+          en: "An audit trail that stays",
+          tr: "Silinemeyen denetim kaydı",
+        },
+        text: {
+          en: "Append-only: the database itself refuses updates and deletes.",
+          tr: "Yalnızca ekleme yapılır; güncelleme ve silmeyi veritabanının kendisi reddeder.",
+        },
+      },
+      {
+        title: {
+          en: "Real time across nodes",
+          tr: "Sunucular arası anlık bildirim",
+        },
+        text: {
+          en: "WebSocket notifications per user or tenant, fanned out through Redis.",
+          tr: "Kullanıcı veya kiracı bazında WebSocket bildirimleri, Redis ile tüm sunuculara dağıtılır.",
+        },
+      },
+    ],
+    stack: [
+      "TypeScript",
+      "Bun",
+      "Elysia",
+      "Drizzle",
+      "PostgreSQL",
+      "Redis",
+      "WebSocket",
+      "Docker",
+    ],
+    status: "maintained",
+    since: 2026,
+    license: "MIT",
+    links: {
+      docs: "https://www.bedest.info",
+      source: "https://github.com/bedest-hq/bedest",
+    },
+    cover: {
+      src: bedestCover,
+      alt: {
+        en: "Bedest documentation home page with its flaming logo",
+        tr: "Alevli logosuyla Bedest belgelerinin ana sayfası",
+      },
+    },
+  },
+  {
+    slug: "hearth",
+    name: "Hearth",
+    tagline: {
+      en: "a smart home that stays at home",
+      tr: "buluta bağlı olmayan akıllı ev",
+    },
+    logo: hearthLogo,
+    summary: {
+      en: "A self-hosted smart home: lights, energy, climate, presence and music in one app, with firmware, server and app all my own.",
+      tr: "Kendi sunucunuzda çalışan akıllı ev: ışıklar, enerji, iklim, varlık algılama ve müzik tek uygulamada. Cihaz yazılımı, sunucu ve uygulama tamamen bana ait.",
+    },
+    story: [
+      {
+        en: "Hearth runs a home from one place, and it runs in that home. ESP32 nodes talk to a Go server over encrypted MQTT, and the app works in the browser, on the phone and as a desktop app. Only the optional assistant needs the internet.",
+        tr: "Hearth bir evi tek yerden, evin kendi içinden yönetir. ESP32 cihazları Go ile yazılmış sunucuyla şifreli MQTT üzerinden konuşur; uygulama tarayıcıda, telefonda ve masaüstünde çalışır. İnternete yalnızca isteğe bağlı asistan ihtiyaç duyar.",
+      },
+      {
+        en: "It never pretends. A command only records what you want; the light shows as on once the light itself says so.",
+        tr: "Olmayan bir şeyi olmuş gibi göstermez. Komut yalnızca isteğinizi kaydeder; ışık, ancak kendisi bildirdiğinde açık görünür.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Safety without a network", tr: "Ağ olmadan güvenlik" },
+        text: {
+          en: "Nodes protect themselves against overcurrent and overheating, even when the server is gone.",
+          tr: "Cihazlar sunucu kapalıyken bile kendilerini aşırı akıma ve ısınmaya karşı korur.",
+        },
+      },
+      {
+        title: { en: "Nothing gets lost", tr: "Hiçbir şey kaybolmaz" },
+        text: {
+          en: "Devices keep important messages in flash and repeat them until the server confirms.",
+          tr: "Cihazlar önemli mesajları kalıcı belleğe yazar ve sunucu onaylayana kadar yineler.",
+        },
+      },
+      {
+        title: { en: "Music that follows you", tr: "Sizi izleyen müzik" },
+        text: {
+          en: "Walk to another room and the music moves with you, through Spotify Connect or Snapcast.",
+          tr: "Başka bir odaya geçin, müzik Spotify Connect veya Snapcast ile sizinle gelsin.",
+        },
+      },
+      {
+        title: { en: "An assistant that acts", tr: "İş yapan asistan" },
+        text: {
+          en: "“Play something calm in the kitchen” works, and so does asking what you used today.",
+          tr: "“Mutfakta sakin bir şey çal” diyebilir, bugün ne kadar elektrik harcadığınızı sorabilirsiniz.",
+        },
+      },
+    ],
+    stack: [
+      "Go",
+      "Svelte",
+      "TypeScript",
+      "Python",
+      "Tauri",
+      "PostgreSQL",
+      "TimescaleDB",
+      "Mosquitto",
+      "WebSocket",
+      "ESP32",
+      "Claude",
+      "Docker",
+    ],
+    status: "building",
+    private: true,
+    since: 2026,
+    platforms: {
+      en: "Own server, web, desktop, ESP32",
+      tr: "Kendi sunucunuz, web, masaüstü, ESP32",
+    },
+    appCategory: "LifestyleApplication",
+    links: {},
+    cover: {
+      src: hearthCover,
+      alt: {
+        en: "Hearth home screen with scenes, music, live power use and rooms",
+        tr: "Senaryolar, müzik, anlık güç kullanımı ve odalarla Hearth ana ekranı",
+      },
+    },
+    screens: [
+      {
+        src: hearthEnergy,
+        alt: {
+          en: "Energy page with today's use, the month's forecast and a 24-hour chart",
+          tr: "Günlük kullanım, aylık tahmin ve 24 saatlik grafikle enerji sayfası",
+        },
+      },
+      {
+        src: hearthRoom,
+        alt: {
+          en: "A room with its lights and brightness sliders",
+          tr: "Işıkları ve parlaklık ayarlarıyla bir oda",
+        },
+      },
+      {
+        src: hearthDevices,
+        alt: {
+          en: "The list of rooms and devices",
+          tr: "Oda ve cihaz listesi",
+        },
+      },
+    ],
+    note: {
+      en: "The screenshots show sample data, not a real home.",
+      tr: "Görüntülerde gerçek bir ev değil, örnek veriler var.",
+    },
+  },
+  {
+    slug: "godot-lockstep-mcp",
+    name: "godot-lockstep-mcp",
+    tagline: { en: "AI agents play Godot", tr: "Godot oynayan ajanlar" },
+    summary: {
+      en: "An MCP server that lets an AI agent build, play and test Godot games. The game stands still while the agent thinks.",
+      tr: "Bir yapay zeka ajanının Godot oyunları yapmasını, oynamasını ve test etmesini sağlayan MCP sunucusu. Ajan düşünürken oyun durur.",
+    },
+    story: [
+      {
+        en: "An agent needs seconds between two actions. In a game that keeps running, the car is in the wall by then. Here the agent says “hold the throttle until the speed is above 30”, the game advances exactly that many frames, and freezes again.",
+        tr: "Bir ajan iki hareket arasında saniyelere ihtiyaç duyar. Oyun akmaya devam ederse araba o sırada çoktan duvara girmiştir. Burada ajan “hız 30'u geçene kadar gaza bas” der, oyun tam o kadar kare ilerler ve yeniden donar.",
+      },
+      {
+        en: "Whatever the agent played can be saved as a test and repeated without an agent. It needs no addon in the game and no dependency beyond Python's standard library.",
+        tr: "Ajanın oynadığı her şey test olarak kaydedilip ajansız tekrarlanabilir. Oyuna eklenti kurulmaz, Python standart kütüphanesi dışında bağımlılık yoktur.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Frozen between calls", tr: "Çağrılar arasında donar" },
+        text: {
+          en: "One frame is one physics tick, and time passes only when a tool asks for it.",
+          tr: "Bir kare bir fizik adımıdır; zaman yalnızca bir araç istediğinde ilerler.",
+        },
+      },
+      {
+        title: {
+          en: "From an empty folder to a build",
+          tr: "Boş klasörden oyuna",
+        },
+        text: {
+          en: "Creates the project, builds scenes in Godot itself, checks every file and exports the game.",
+          tr: "Projeyi oluşturur, sahneleri Godot'nun içinde kurar, her dosyayı denetler ve oyunu dışa aktarır.",
+        },
+      },
+      {
+        title: {
+          en: "Errors come with the answer",
+          tr: "Hatalar yanıtla gelir",
+        },
+        text: {
+          en: "Every reply lists new script errors with file, line and backtrace.",
+          tr: "Her yanıt yeni betik hatalarını dosya, satır ve çağrı iziyle listeler.",
+        },
+      },
+      {
+        title: { en: "Tested on three systems", tr: "Üç sistemde test edilir" },
+        text: {
+          en: "Every change plays a real game on Linux, Windows and macOS.",
+          tr: "Her değişiklik Linux, Windows ve macOS'ta gerçek bir oyun oynanarak sınanır.",
+        },
+      },
+    ],
+    stack: ["Python", "GDScript", "MCP", "AI agents", "GitHub Actions"],
+    status: "maintained",
+    since: 2026,
+    license: "MIT",
+    platforms: { en: "Linux, Windows, macOS", tr: "Linux, Windows, macOS" },
+    links: { source: "https://github.com/barisatay0/godot-lockstep-mcp" },
+    cover: {
+      src: lockstepCover,
+      alt: {
+        en: "A small red car in a 3D parking game, with the agent's command and the game's answer below",
+        tr: "3B park oyununda küçük kırmızı bir araba; altında ajanın komutu ve oyunun yanıtı",
+      },
+    },
+    video: {
+      src: lockstepDemo,
+      label: {
+        en: "An agent types a name, drives a car into a parking bay, checks the result and saves it as a test. No sound.",
+        tr: "Ajan bir isim yazar, arabayı park yerine sürer, sonucu denetler ve test olarak kaydeder. Ses yoktur.",
+      },
+    },
+  },
+  {
+    slug: "skiplazier",
+    name: "SkipLazier",
+    tagline: {
+      en: "skip the parts you don't want to watch",
+      tr: "izlemek istemediğiniz yerleri atlayın",
+    },
+    logo: skipLogo,
+    summary: {
+      en: "A Chrome and Firefox extension that skips intros, recaps, sponsors and scenes you would rather not see, on YouTube, Netflix and more.",
+      tr: "YouTube, Netflix ve diğer sitelerde jenerikleri, özetleri, sponsorları ve görmek istemediğiniz sahneleri atlayan Chrome ve Firefox eklentisi.",
+    },
+    story: [
+      {
+        en: "Every category gets its own answer: skip it, ask first, play it at double speed, mute it or hide the picture. SkipLazier knows the parts from other viewers through SponsorBlock, from chapters, from the site's own skip buttons, or because you marked them.",
+        tr: "Her kategori için ne olacağını siz seçersiniz: atla, önce sor, iki kat hızda oynat, sesini kıs veya görüntüyü gizle. SkipLazier bu bölümleri SponsorBlock ile diğer izleyicilerden, video bölümlerinden, sitenin kendi atlama düğmelerinden veya sizin işaretlediklerinizden öğrenir.",
+      },
+      {
+        en: "If nobody has marked a video yet, an AI model of your choice can read its transcript. There is no account and no server of mine in between.",
+        tr: "Bir videoyu henüz kimse işaretlemediyse seçtiğiniz bir yapay zeka modeli altyazısını okuyabilir. Hesap yoktur, arada bana ait bir sunucu da yoktur.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Always one key from undo", tr: "Geri almak tek tuş" },
+        text: {
+          en: "Press U and the part comes back. It is offered next time, not skipped.",
+          tr: "U tuşuna basın, bölüm geri gelsin. Bir dahaki sefere atlanmaz, sorulur.",
+        },
+      },
+      {
+        title: { en: "Mark while you watch", tr: "İzlerken işaretleyin" },
+        text: {
+          en: "Shift+A where a part starts, Shift+A where it ends, and it is saved.",
+          tr: "Bölüm başlarken Shift+A, biterken Shift+A; kaydedildi.",
+        },
+      },
+      {
+        title: { en: "Your model, your key", tr: "Kendi modeliniz" },
+        text: {
+          en: "Gemini, Groq, Claude, OpenAI, or a local model that costs nothing per scan.",
+          tr: "Gemini, Groq, Claude, OpenAI ya da tarama başına ücreti olmayan yerel bir model.",
+        },
+      },
+      {
+        title: { en: "Rules per channel", tr: "Kanala özel kurallar" },
+        text: {
+          en: "Never skip on a channel you want to support, or always skip its first seconds.",
+          tr: "Desteklemek istediğiniz kanalda hiç atlamayın ya da ilk saniyelerini hep atlayın.",
+        },
+      },
+    ],
+    stack: ["JavaScript", "Claude", "Playwright"],
+    status: "building",
+    private: true,
+    since: 2026,
+    platforms: {
+      en: "Chrome, Edge, Brave, Firefox",
+      tr: "Chrome, Edge, Brave, Firefox",
+    },
+    appCategory: "BrowserApplication",
+    links: {},
+    cover: {
+      src: skipCover,
+      alt: {
+        en: "The SkipLazier popup: a timeline of the parts in a video, and what to do with each category",
+        tr: "SkipLazier penceresi: videodaki bölümlerin zaman çizgisi ve her kategori için yapılacak işlem",
+      },
+    },
+  },
+  {
+    slug: "ai-office-tycoon",
+    name: "AI Office Tycoon",
+    tagline: {
+      en: "a tycoon game about an AI lab",
+      tr: "bir işletme oyunu",
+    },
+    icon: "gamepad",
+    summary: {
+      en: "A pixel-art tycoon game in the browser: start in a garage with three AI agents, train your own model and overtake four rival labs.",
+      tr: "Tarayıcıda çalışan piksel sanatlı bir işletme oyunu: garajda üç yapay zeka ajanıyla başlayın, kendi modelinizi eğitin ve dört rakibi geçin.",
+    },
+    story: [
+      {
+        en: "Tickets come in, and your agents plan, code, review and verify them. Rush and the bugs pile up; three failed builds in a row burn an agent out. Between the salaries and the power bill you still have to find money for the GPUs.",
+        tr: "İşler gelir; ajanlarınız planlar, kodlar, inceler ve doğrular. Acele ederseniz hatalar birikir, art arda üç başarısız derleme bir ajanı tüketir. Maaşlar ve elektrik faturası arasında bir de ekran kartlarına para bulmanız gerekir.",
+      },
+      {
+        en: "Everything runs in the browser, with no server and no real AI behind it.",
+        tr: "Her şey tarayıcıda çalışır; arkasında sunucu da gerçek bir yapay zeka da yoktur.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Six chapters", tr: "Altı bölüm" },
+        text: {
+          en: "From a garage with four desks to a campus with eighteen, with 14 awards and three difficulty levels.",
+          tr: "Dört masalı garajdan on sekiz masalı kampüse; 14 ödül ve üç zorluk seviyesi.",
+        },
+      },
+      {
+        title: { en: "A model of your own", tr: "Kendi modeliniz" },
+        text: {
+          en: "Choose what it is good at, how much to test it and what to charge for it.",
+          tr: "Neyde iyi olacağını, ne kadar test edileceğini ve fiyatını siz seçin.",
+        },
+      },
+      {
+        title: {
+          en: "Tested by a bot that plays",
+          tr: "Oynayan bir botla test edilir",
+        },
+        text: {
+          en: "A bot plays whole games, so a change to the numbers can't make it unwinnable.",
+          tr: "Bir bot oyunu baştan sona oynar; böylece sayılardaki bir değişiklik oyunu kazanılamaz hale getirmez.",
+        },
+      },
+    ],
+    stack: ["TypeScript", "React", "Vite", "Vitest"],
+    status: "finished",
+    private: true,
+    since: 2026,
+    platforms: { en: "Web browser", tr: "Web tarayıcısı" },
+    appCategory: "GameApplication",
+    links: {},
+    cover: {
+      src: officeCover,
+      alt: {
+        en: "The campus office late in the game, with agents at their desks and tickets on the left",
+        tr: "Oyunun sonlarında kampüs ofisi: masalarında ajanlar, solda işler",
+      },
+    },
+    screens: [
+      {
+        src: officeGarage,
+        alt: { en: "The first office, in a garage", tr: "Garajdaki ilk ofis" },
+      },
+      {
+        src: officeLab,
+        alt: {
+          en: "Training a new model in the lab",
+          tr: "Laboratuvarda yeni bir model eğitimi",
+        },
+      },
+      {
+        src: officeMarket,
+        alt: {
+          en: "The market table with four rival labs",
+          tr: "Dört rakip laboratuvarla pazar tablosu",
+        },
+      },
+      {
+        src: officeMoney,
+        alt: {
+          en: "Income and costs, day by day",
+          tr: "Gün gün gelir ve gider",
+        },
+      },
+    ],
+  },
+  {
+    slug: "bagents",
+    name: "bagents",
+    tagline: {
+      en: "AI agents that turn issues into PRs",
+      tr: "issue'ları PR'a çeviren ajanlar",
+    },
+    logo: bagentsLogo,
+    summary: {
+      en: "A team of AI agents, orchestrated in Rust, that picks up an issue and works it through to a reviewed pull request.",
+      tr: "Rust ile yönetilen bir yapay zeka ajan ekibi: bir issue'yu alır ve incelenmiş bir pull request'e kadar götürür.",
+    },
+    story: [
+      {
+        en: "bagents watches an issue tracker. A team lead agent plans the change, a developer agent edits only the files in scope, and a reviewer agent checks the diff against the plan before a pull request is opened.",
+        tr: "bagents bir iş takip sistemini izler. Takım lideri ajan değişikliği planlar, geliştirici ajan yalnızca kapsamdaki dosyaları düzenler, inceleyen ajan da pull request açılmadan önce farkı planla karşılaştırır.",
+      },
+      {
+        en: "Language models guess; builds don't. So every change runs through the project's own build or linter, and the errors go back to the developer agent until it passes.",
+        tr: "Dil modelleri tahmin eder, derleyiciler etmez. Bu yüzden her değişiklik projenin kendi derleme veya lint komutundan geçer, hatalar çözülene kadar geliştirici ajana geri döner.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Reads code as code", tr: "Kodu kod olarak okur" },
+        text: {
+          en: "Tree-sitter maps the repository by symbols, so agents see signatures instead of whole files.",
+          tr: "Tree-sitter depoyu sembollere göre haritalar; ajanlar tüm dosyalar yerine imzaları görür.",
+        },
+      },
+      {
+        title: { en: "Works with your tools", tr: "Mevcut araçlarla çalışır" },
+        text: {
+          en: "GitHub, GitLab and Jira for issues; GitHub, GitLab and Forgejo for code, in any mix.",
+          tr: "İşler için GitHub, GitLab ve Jira; kod için GitHub, GitLab ve Forgejo, istenen birleşimde.",
+        },
+      },
+      {
+        title: { en: "Survives messy output", tr: "Bozuk çıktıya dayanıklı" },
+        text: {
+          en: "Repairs cut-off JSON and applies patches despite whitespace differences.",
+          tr: "Yarım kalan JSON'u onarır, boşluk farklarına rağmen yamaları uygular.",
+        },
+      },
+    ],
+    stack: ["Rust", "Tokio", "Tree-sitter", "AI agents", "Docker"],
+    status: "maintained",
+    since: 2026,
+    license: "MIT",
+    links: { source: "https://github.com/barisatay0/bagents" },
+  },
+  {
+    slug: "typenvim",
+    name: "TypeNvim",
+    tagline: {
+      en: "a Neovim setup for TypeScript",
+      tr: "TypeScript için Neovim yapılandırması",
+    },
+    logo: typenvimLogo,
+    summary: {
+      en: "A fast, modular Neovim setup for TypeScript and web development, with tests one keystroke away.",
+      tr: "TypeScript ve web geliştirme için hızlı, modüler bir Neovim yapılandırması; testler bir tuş uzağınızda.",
+    },
+    story: [
+      {
+        en: "TypeNvim is the editor I wanted for daily TypeScript work: small, modular and built around muscle memory. Plugins install themselves on the first start.",
+        tr: "TypeNvim, günlük TypeScript işleri için istediğim editör: küçük, modüler ve kas hafızasına göre kurulmuş. Eklentiler ilk açılışta kendiliğinden yüklenir.",
+      },
+    ],
+    highlights: [
+      {
+        title: { en: "Tests under the cursor", tr: "İmlecin altındaki test" },
+        text: {
+          en: "Run the nearest test or the whole file without giving up Vim's own motions.",
+          tr: "Vim'in kendi hareketlerinden vazgeçmeden en yakın testi veya tüm dosyayı çalıştırın.",
+        },
+      },
+      {
+        title: { en: "Files as text", tr: "Metin gibi dosyalar" },
+        text: {
+          en: "Rename, move and delete files by editing a buffer, with oil.nvim.",
+          tr: "oil.nvim ile dosyaları bir metin düzenler gibi adlandırın, taşıyın, silin.",
+        },
+      },
+      {
+        title: { en: "Native LSP", tr: "Yerleşik LSP" },
+        text: {
+          en: "Go to definition, diagnostics and refactoring on Vim's usual keys.",
+          tr: "Tanıma gitme, tanılama ve yeniden düzenleme Vim'in alışılmış tuşlarında.",
+        },
+      },
+    ],
+    stack: ["Lua", "Neovim"],
+    status: "maintained",
+    since: 2025,
+    links: { source: "https://github.com/barisatay0/typenvim" },
+    screens: [
+      {
+        src: typenvimStart,
+        alt: {
+          en: "TypeNvim start screen with recent files",
+          tr: "Son dosyaları gösteren TypeNvim açılış ekranı",
+        },
+      },
+      {
+        src: typenvimSearch,
+        alt: {
+          en: "Searching for a file with Telescope in TypeNvim",
+          tr: "TypeNvim'de Telescope ile dosya arama",
+        },
+      },
+      {
+        src: typenvimCode,
+        alt: {
+          en: "Editing Lua code in TypeNvim",
+          tr: "TypeNvim'de Lua kodu düzenleme",
+        },
+      },
+    ],
+  },
+  {
+    slug: "shellfolio",
+    name: "Shellfolio",
+    tagline: {
+      en: "an open-source Astro portfolio",
+      tr: "açık kaynak Astro portfolyo şablonu",
+    },
+    logo: shellfolioLogo,
+    summary: {
+      en: "The open-source, bilingual Astro template behind this site, with search engine data generated from one content folder.",
+      tr: "Bu sitenin arkasındaki açık kaynak, iki dilli Astro şablonu. Arama motoru verileri tek bir içerik klasöründen üretilir.",
+    },
+    story: [
+      {
+        en: "You are looking at it. Shellfolio is a portfolio template for developers: fill in one folder of typed content, and it generates the pages in every language, the sitemap, the structured data and a preview image for each page.",
+        tr: "Şu anda ona bakıyorsunuz. Shellfolio geliştiriciler için bir portfolyo şablonu: tiplerle tanımlı tek bir içerik klasörünü doldurursunuz; her dildeki sayfaları, site haritasını, yapısal veriyi ve her sayfanın önizleme görselini o üretir.",
+      },
+    ],
+    highlights: [
+      {
+        title: {
+          en: "Readable without JavaScript",
+          tr: "JavaScript olmadan okunur",
+        },
+        text: {
+          en: "Static HTML. Scripts only add search, the theme switch and the copy button.",
+          tr: "Statik HTML. Betikler yalnızca aramayı, tema düğmesini ve kopyalamayı ekler.",
+        },
+      },
+      {
+        title: {
+          en: "Checked before it ships",
+          tr: "Yayından önce denetlenir",
+        },
+        text: {
+          en: "One command checks types, titles, language links, structured data and every internal link.",
+          tr: "Tek komut tipleri, başlıkları, dil bağlantılarını, yapısal veriyi ve tüm iç bağlantıları denetler.",
+        },
+      },
+    ],
+    stack: ["Astro", "TypeScript", "Tailwind CSS"],
+    status: "maintained",
+    since: 2026,
+    license: "MIT",
+    links: { source: "https://github.com/barisatay0/shellfolio" },
+    cover: {
+      src: shellfolioCover,
+      alt: { en: "This site in its dark theme", tr: "Bu sitenin koyu teması" },
+    },
+  },
 ];

@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ExperienceView from "../views/ExperienceView.astro";
+import HomeView from "../views/HomeView.astro";
+import ProjectsView from "../views/ProjectsView.astro";
+import ProjectView from "../views/ProjectView.astro";
+import SkillsView from "../views/SkillsView.astro";
+import type { Lang } from "../i18n";
+import { localizedPages, pathOf, type Page } from "../lib/routes";
+
+export const getStaticPaths = () =>
+  localizedPages.map(({ page, lang }) => ({
+    params: { path: pathOf(page, lang).slice(1) || undefined },
+    props: { page, lang },
+  }));
+
+interface Props {
+  page: Page;
+  lang: Lang;
+}
+
+const { page, lang } = Astro.props;
+---
+
+<Layout page={page} lang={lang}>
+  {page.id === "home" && <HomeView lang={lang} />}
+  {page.id === "projects" && <ProjectsView lang={lang} />}
+  {page.id === "project" && <ProjectView lang={lang} project={page.project} />}
+  {page.id === "experience" && <ExperienceView lang={lang} />}
+  {page.id === "skills" && <SkillsView lang={lang} />}
+</Layout>

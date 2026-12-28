@@ -1,0 +1,199 @@
+---
+import Button from "../components/Button.astro";
+import Gallery from "../components/Gallery.astro";
+import Icon from "../components/Icon.astro";
+import Logo from "../components/Logo.astro";
+import ProjectCover from "../components/ProjectCover.astro";
+import Section from "../components/Section.astro";
+import Status from "../components/Status.astro";
+import Tags from "../components/Tags.astro";
+import { site } from "../config/site";
+import { projects } from "../content/projects";
+import type { Project } from "../content/types";
+import { useTranslations, type Lang } from "../i18n";
+import { getImage } from "astro:assets";
+import { pathOf, projectPath } from "../lib/routes";
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const { links, video, cover } = project;
+const next = projects[(projects.indexOf(project) + 1) % projects.length]!;
+const poster =
+  video && cover && (await getImage({ src: cover.src, format: "webp" }));
+
+const facts = [
+  { name: t("project.since"), value: project.since },
+  { name: t("project.platforms"), value: project.platforms?.[lang] },
+  {
+    name: t("project.license"),
+    value:
+      project.license ??
+      (links.source || project.private ? undefined : t("project.closed")),
+  },
+].filter((fact) => fact.value);
+---
+
+<article>
+  <nav aria-label={t("nav.breadcrumb")}>
+    <a
+      href={pathOf({ id: "projects" }, lang)}
+      class="inline-flex min-h-11 items-center gap-2 font-medium text-muted hover:text-accent"
+    >
+      <Icon name="arrow-left" size={16} />
+      {t("projects.title")}
+    </a>
+  </nav>
+
+  <header class="mt-4">
+    <div class="flex items-center gap-4 sm:gap-5">
+      {project.logo && <Logo src={project.logo} size={72} />}
+      <h1 class="min-w-0 font-mono text-3xl font-bold tracking-tighter wrap-anywhere sm:text-5xl">
+        {project.name}
+      </h1>
+    </div>
+    <p class="mt-5 max-w-3xl text-xl leading-snug font-medium sm:text-2xl">
+      {project.summary[lang]}
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      {links.site && (
+        <Button href={links.site} icon="globe" lang={lang} primary>
+          {t("action.visit", { name: project.name })}
+        </Button>
+      )}
+      {links.docs && (
+        <Button href={links.docs} icon="book" lang={lang} primary>
+          {t("action.docs")}
+        </Button>
+      )}
+      {links.source && (
+        <Button
+          href={links.source}
+          icon="github"
+          lang={lang}
+          primary={!links.site && !links.docs}
+        >
+          {t("action.source")}
+        </Button>
+      )}
+      {project.private && (
+        <Button
+          href={`mailto:${site.email}?subject=${encodeURIComponent(project.name)}`}
+          icon="mail"
+          lang={lang}
+          primary
+        >
+          {t("action.ask")}
+        </Button>
+      )}
+    </div>
+    {project.private && (
+      <p class="mt-5 flex max-w-2xl items-start gap-2.5 text-muted">
+        <Icon name="lock" size={18} class="mt-1" />
+        {t(
+          project.status === "finished"
+            ? "project.privateFinished"
+            : "project.privateBuilding",
+        )}
+      </p>
+    )}
+  </header>
+
+  {video ? (
+    <figure class="mt-10">
+      <video
+        src={video.src}
+        poster={poster?.src}
+        width={cover?.src.width}
+        height={cover?.src.height}
+        controls
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={video.label[lang]}
+        class="card h-auto w-full"
+      />
+      <figcaption class="mt-3 text-muted">{video.label[lang]}</figcaption>
+    </figure>
+  ) : (
+    cover && (
+      <ProjectCover
+        project={project}
+        lang={lang}
+        priority
+        sizes="(min-width: 1024px) 960px, 95vw"
+        class="card mt-10"
+      />
+    )
+  )}
+
+  <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
+    <div class="space-y-5 text-lg leading-relaxed">
+      {project.story.map((paragraph) => (
+        <p>{paragraph[lang]}</p>
+      ))}
+    </div>
+    <aside>
+      <h2 class="font-mono font-bold">{t("project.facts")}</h2>
+      <dl class="mt-3 divide-y divide-line border-y border-line">
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-muted">{t("project.status")}</dt>
+          <dd class="text-right">
+            <Status project={project} lang={lang} />
+          </dd>
+        </div>
+        {facts.map(({ name, value }) => (
+          <div class="flex justify-between gap-4 py-2.5">
+            <dt class="text-muted">{name}</dt>
+            <dd class="text-right font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2 class="mt-7 font-mono font-bold">{t("project.stack")}</h2>
+      <Tags items={project.stack} class="mt-3" />
+    </aside>
+  </div>
+
+  <Section title={t("project.highlights")}>
+    <ul class="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+      {project.highlights.map(({ title, text }) => (
+        <li class="border-t border-line pt-4">
+          <h3 class="text-lg font-semibold">{title[lang]}</h3>
+          <p class="mt-1.5 text-muted">{text[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  {project.screens && (
+    <Section title={t("project.screens")}>
+      <Gallery images={project.screens} lang={lang} />
+    </Section>
+  )}
+  {project.note && <p class="mt-4 text-sm text-muted">{project.note[lang]}</p>}
+</article>
+
+<a
+  href={projectPath(next, lang)}
+  class="group card mt-16 flex items-center justify-between gap-4 p-5 transition-colors hover:border-accent sm:mt-24 sm:p-6"
+>
+  <span class="flex min-w-0 items-center gap-4">
+    <Logo src={next.logo} icon={next.icon} size={52} />
+    <span class="min-w-0">
+      <span class="block text-muted">{t("project.next")}</span>
+      <span class="block font-mono text-lg font-bold wrap-anywhere group-hover:text-accent">
+        {next.name}
+      </span>
+    </span>
+  </span>
+  <Icon
+    name="arrow-right"
+    size={22}
+    class="text-accent transition-transform group-hover:translate-x-1"
+  />
+</a>

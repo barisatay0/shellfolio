@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#fafcfa"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0f0c"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script is:inline>
+      // Before the first paint, so that a chosen theme doesn't flash.
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch {}
+      // The first visited language. vercel.json sends new visitors with a
+      // Turkish browser from / to /tr, and leaves everyone with a choice alone.
+      if (!/(^|; )lang=/.test(document.cookie))
+        document.cookie = `lang=${document.documentElement.lang}; path=/; max-age=31536000; samesite=lax`;
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

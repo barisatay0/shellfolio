@@ -1,88 +1,57 @@
 ---
-import { ClientRouter } from "astro:transitions";
-import SpeedInsights from "@vercel/speed-insights/astro";
-import Analytics from "@vercel/analytics/astro";
-import Navbar from "../components/common/Navbar.astro";
-import { siteConfig } from "../config/site";
-import "../styles/global.css";
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import CommandPalette from "../components/CommandPalette.astro";
+import Head from "../components/Head.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { site } from "../config/site";
+import { useTranslations, type Lang } from "../i18n";
+import type { Page } from "../lib/routes";
+import Base from "./Base.astro";
 
 interface Props {
-    title: string;
-    description?: string;
+  page: Page;
+  lang: Lang;
 }
 
-const lang = getLangFromUrl(Astro.url);
-const currentLang = lang as "en" | "tr";
-
-const defaultDescription =
-    siteConfig.developer.bio[currentLang] || siteConfig.developer.bio.en;
-
-const { title, description = defaultDescription } = Astro.props;
+const { page, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<!doctype html>
-<html lang={lang} class="h-full scroll-smooth">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={description} />
-        <title>{title} | {siteConfig.developer.alias}</title>
-        <ClientRouter />
-        <script is:inline>
-            (function () {
-                var theme = (function () {
-                    try {
-                        var stored = localStorage.getItem('theme');
-                        if (stored === 'light' || stored === 'dark') {
-                            return stored;
-                        }
-                    } catch (e) {}
-                    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                        return 'light';
-                    }
-                    return 'dark';
-                })();
-                if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                }
-            })();
-        </script>
-    </head>
-    <body class="h-full md:h-dvh w-full flex flex-col md:flex-row overflow-hidden bg-slate-50 dark:bg-[#050505] text-slate-800 dark:text-slate-300 font-sans antialiased selection:bg-green-500/30 selection:text-green-900 dark:selection:text-green-100 transition-colors duration-300 relative">
-        
-        <!-- Ambient background gradients -->
-        <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-            <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-green-500/10 dark:bg-green-500/5 blur-[120px]"></div>
-            <div class="absolute bottom-[10%] -right-[10%] w-[40%] h-[60%] rounded-full bg-emerald-500/10 dark:bg-emerald-500/5 blur-[150px]"></div>
-        </div>
-
-        <Navbar />
-
-        <main class="flex-1 flex flex-col relative min-h-0 overflow-hidden z-10">
-            <div class="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.02] bg-[linear-gradient(#000_1px,transparent_1px),linear-gradient(90deg,#000_1px,transparent_1px)] dark:bg-[linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] bg-size-[40px_40px] z-0"></div>
-
-            <div class="flex-1 overflow-y-auto p-4 md:p-10 relative z-10 custom-scrollbar">
-                <div class="max-w-6xl mx-auto pb-24 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out">
-                    <slot />
-                </div>
-            </div>
-        </main>
-
-        <SpeedInsights />
-        <Analytics />
-
-        <script>
-            document.addEventListener('astro:after-swap', () => {
-                const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                } else {
-                    document.documentElement.classList.remove('dark');
-                }
-            });
-        </script>
-    </body>
-</html>
+<Base lang={lang}>
+  <Head slot="head" page={page} lang={lang} />
+  <a
+    href="#content"
+    class="fixed top-3 left-3 z-50 -translate-y-20 rounded-lg bg-accent px-4 py-3 font-medium text-on-accent focus:translate-y-0"
+  >
+    {t("nav.skip")}
+  </a>
+  <div class="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <Sidebar page={page} lang={lang} />
+    <div class="relative isolate min-w-0">
+      <div class="graph-paper absolute inset-x-0 top-0 -z-10 h-[36rem]"></div>
+      <main
+        id="content"
+        tabindex="-1"
+        class="mx-auto max-w-5xl px-4 pt-10 pb-20 outline-none sm:px-8 sm:pt-16"
+      >
+        <slot />
+      </main>
+      <footer class="mx-auto flex max-w-5xl flex-wrap justify-between gap-x-6 border-t border-line px-4 py-6 text-sm text-muted sm:px-8">
+        <p class="flex min-h-11 items-center">
+          {`© ${new Date().getFullYear()} ${site.name}`}
+        </p>
+        {site.source && (
+          <a
+            href={site.source}
+            class="flex min-h-11 items-center hover:text-accent hover:underline"
+          >
+            {t("footer.source")}
+          </a>
+        )}
+      </footer>
+    </div>
+  </div>
+  <CommandPalette lang={lang} />
+</Base>
+<script>
+  import "../scripts/site";
+</script>

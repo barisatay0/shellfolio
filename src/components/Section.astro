@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  id?: string;
+  /** A link beside the heading, to the page with everything. */
+  more?: { href: string; label: string };
+}
+
+const { title, id, more } = Astro.props;
+---
+
+<section id={id} class="mt-16 sm:mt-24">
+  <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h2 class="font-mono text-2xl font-bold tracking-tight">{title}</h2>
+    {more && (
+      <a
+        href={more.href}
+        class="group inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline"
+      >
+        {more.label}
+        <Icon
+          name="arrow-right"
+          size={16}
+          class="transition-transform group-hover:translate-x-0.5"
+        />
+      </a>
+    )}
+  </div>
+  <slot />
+</section>

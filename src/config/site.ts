@@ -1,43 +1,75 @@
-import type { SiteConfig } from "../types";
-import resumePdf from "../assets/resume.pdf";
+import type { Localized } from "../i18n";
 
-export const siteConfig: SiteConfig = {
-  developer: {
-    name: "Barış Atay",
-    alias: "barisatay0",
-    role: {
-      en: "Software Developer",
-      tr: "Yazılım Geliştirici",
-    },
-    system: "x86_64 Arch Linux",
-    status: {
-      en: "Backend Developer @ A Artı Mühendislik",
-      tr: "Backend Geliştirici @ A Artı Mühendislik",
-    },
-    bio: {
-      en: "Obsessed with performance and architecture. I don't just write code that works — I design and build systems that scale. Focusing on type-safe, high-performance backends using modern runtimes.",
-      tr: "Performans ve mimari tutkunu. Sadece çalışan kodlar yazmıyor, ölçeklenebilir sistemler tasarlıyor ve inşa ediyorum. Tip güvenli ve yüksek performanslı sistemlere odaklanıyorum.",
-    },
-    avatar: "https://avatars.githubusercontent.com/u/114981821?v=4",
-    resume: resumePdf,
+/**
+ * Everything the site knows about its owner.
+ * This file has no asset imports, because astro.config.ts reads it too.
+ */
+export const site = {
+  /** Production address, no trailing slash. SITE_URL overrides it. */
+  url: "https://www.barisatay.com",
+  name: "Barış Atay",
+  alias: "barisatay0",
+  host: "arch",
+  email: "barisatay0@hotmail.com",
+  location: { en: "Mersin, Türkiye", tr: "Mersin, Türkiye" },
+  role: { en: "Software Developer", tr: "Yazılım Geliştirici" },
+  employer: { en: "A Artı Engineering", tr: "A Artı Mühendislik" },
+  headline: {
+    en: "I build type-safe, high-performance backends, and the products that run on them.",
+    tr: "Tip güvenli, yüksek performanslı backend'ler ve üzerlerinde çalışan ürünler geliştiriyorum.",
   },
+  bio: {
+    en: "By day I work on event-driven services for an industrial energy platform with Node.js, Bun and Rust. The rest of the time I ship my own things, from a live music app to open-source developer tools.",
+    tr: "Gündüzleri Node.js, Bun ve Rust ile endüstriyel bir enerji platformunun event-driven servislerini geliştiriyorum. Kalan zamanda kendi ürünlerimi yayınlıyorum: canlı bir müzik uygulamasından açık kaynak geliştirici araçlarına kadar.",
+  },
+  /** What search engines show. Each page's title ends with the name above. */
+  search: {
+    homeTitle: {
+      en: "Software Developer: Backend, TypeScript & Rust",
+      tr: "Yazılım Geliştirici: Backend, TypeScript ve Rust",
+    },
+    projects: {
+      en: "Vellroom, Mersin Courier, Bedest, Hearth and more: live products, games and open-source developer tools by Barış Atay.",
+      tr: "Vellroom, Mersin Courier, Bedest, Hearth ve diğerleri: Barış Atay'ın geliştirdiği canlı ürünler, oyunlar ve açık kaynak araçlar.",
+    },
+    experience: {
+      en: "Barış Atay is a backend developer at A Artı Engineering, working on the Reneryo energy management platform with Node.js, Bun, Rust and TimescaleDB.",
+      tr: "Barış Atay, A Artı Mühendislik'te backend geliştirici. Reneryo enerji yönetim platformunda Node.js, Bun, Rust ve TimescaleDB ile çalışıyor.",
+    },
+    skills: {
+      en: "Languages, frameworks, databases and infrastructure Barış Atay works with, linked to the projects and jobs where they were used.",
+      tr: "Barış Atay'ın kullandığı diller, framework'ler, veritabanları ve altyapı araçları; kullanıldıkları proje ve işlere bağlantılarla.",
+    },
+  },
+  /** A file in public/, or undefined to hide the button. */
+  resume: "/baris-atay-resume.pdf" as string | undefined,
   socials: {
     github: "https://github.com/barisatay0",
     linkedin: "https://www.linkedin.com/in/barış-atay",
-    email: "mailto:barisatay0@hotmail.com",
   },
-  ecosystem: {
-    title: {
-      en: "High-Performance Ecosystem",
-      tr: "Yüksek Performanslı Ekosistem",
-    },
-    description: {
-      en: "Building scalable systems with Rust, Node.js, and modern databases.",
-      tr: "Rust, Node.js ve modern veritabanları ile ölçeklenebilir sistemler inşa ediyorum.",
-    },
-    linkText: {
-      en: "Explore full tech stack",
-      tr: "Tüm teknoloji yığınını incele",
-    },
-  },
-};
+  /** Source link in the footer, or undefined to hide it. */
+  source: "https://github.com/barisatay0/shellfolio" as string | undefined,
+  /**
+   * Codes from the "HTML tag" method of Google Search Console and Bing
+   * Webmaster Tools: only the value of `content`, not the whole tag.
+   */
+  verification: { google: "", bing: "" },
+} satisfies SiteConfig;
+
+interface SiteConfig {
+  url: string;
+  name: string;
+  alias: string;
+  host: string;
+  email: string;
+  location: Localized;
+  role: Localized;
+  employer: Localized;
+  headline: Localized;
+  bio: Localized;
+  search: Record<"homeTitle" | "projects" | "experience" | "skills", Localized>;
+  resume?: string;
+  socials: { github: string; linkedin: string };
+  source?: string;
+  verification: { google: string; bing: string };
+}
