@@ -20,7 +20,7 @@ export const site = {
   },
   bio: {
     en: "By day I work on event-driven services for an industrial energy platform with Node.js, Bun and Rust. The rest of the time I ship my own things, from a live music app to open-source developer tools.",
-    tr: "Gündüzleri Node.js, Bun ve Rust ile endüstriyel bir enerji platformunun event-driven servislerini geliştiriyorum. Kalan zamanda kendi ürünlerimi yayınlıyorum: canlı bir müzik uygulamasından açık kaynak geliştirici araçlarına kadar.",
+    tr: "Gündüzleri Node.js, Bun ve Rust ile endüstriyel bir enerji platformunun olay güdümlü servislerini geliştiriyorum. Kalan zamanda kendi projelerimi yapıyorum: yayındaki bir müzik uygulamasından açık kaynak geliştirici araçlarına kadar.",
   },
   /** What search engines show. Each page's title ends with the name above. */
   search: {
@@ -30,7 +30,7 @@ export const site = {
     },
     projects: {
       en: "Vellroom, Mersin Courier, Bedest, Hearth and more: live products, games and open-source developer tools by Barış Atay.",
-      tr: "Vellroom, Mersin Courier, Bedest, Hearth ve diğerleri: Barış Atay'ın geliştirdiği canlı ürünler, oyunlar ve açık kaynak araçlar.",
+      tr: "Vellroom, Mersin Courier, Bedest, Hearth ve diğerleri: Barış Atay'ın geliştirdiği yayındaki ürünler, oyunlar ve açık kaynak araçlar.",
     },
     experience: {
       en: "Barış Atay is a backend developer at A Artı Engineering, working on the Reneryo energy management platform with Node.js, Bun, Rust and TimescaleDB.",

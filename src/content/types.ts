@@ -18,9 +18,16 @@ export interface Project {
   story: Localized[];
   highlights: { title: Localized; text: Localized }[];
   stack: string[];
-  status: "live" | "alpha" | "maintained" | "building" | "finished";
-  /** Neither the code nor the product can be opened yet; the page says so. */
-  private?: true;
+  /** `finished` is done, but has no public release. */
+  status: "live" | "alpha" | "building" | "finished";
+  /** `closed` stays closed. `private` only says that the code can't be seen today. */
+  source: "open" | "closed" | "private";
+  /** Anyone can use it today without paying. */
+  free?: true;
+  /** Sold, or made to be sold. */
+  commercial?: true;
+  /** What happens to it now. Leave out if nothing more is planned. */
+  updates?: "active" | "occasional";
   since: number;
   license?: string;
   platforms?: Localized;
@@ -28,7 +35,8 @@ export interface Project {
   appCategory?: string;
   links: { site?: string; docs?: string; source?: string };
   cover?: { src: ImageMetadata; alt: Localized };
-  video?: { src: string; label: Localized };
+  /** `date` is the day it was published, as YYYY-MM-DD. */
+  video?: { src: string; label: Localized; date: string };
   screens?: { src: ImageMetadata; alt: Localized }[];
   /** Small print under the pictures, such as a credit. */
   note?: Localized;

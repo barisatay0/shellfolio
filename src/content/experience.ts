@@ -14,7 +14,7 @@ export const jobs: Job[] = [
     points: [
       {
         en: "Design and build event-driven backend services with Node.js and Bun, and lightweight APIs with Hono.",
-        tr: "Node.js ve Bun ile event-driven backend servisleri, Hono ile hafif API'ler tasarlayıp geliştiriyorum.",
+        tr: "Node.js ve Bun ile olay güdümlü (event-driven) backend servisleri, Hono ile hafif API'ler tasarlayıp geliştiriyorum.",
       },
       {
         en: "Connect microservices through RabbitMQ and Mosquitto.",
@@ -26,10 +26,10 @@ export const jobs: Job[] = [
       },
       {
         en: "Move CPU-heavy analysis into background workers written in Rust.",
-        tr: "İşlemciyi yoran analizleri Rust ile yazılmış arka plan worker'larına taşıyorum.",
+        tr: "İşlemciyi yoran analizleri Rust ile yazılmış arka plan işçilerine (worker) taşıyorum.",
       },
       {
-        en: "Work with Clean Architecture, Domain-Driven Design, tests first, and Docker-based CI/CD. Watch production with Grafana, Loki and Tempo.",
+        en: "Work with Clean Architecture, Domain-Driven Design, test-first development and Docker-based CI/CD, and monitor production with Grafana, Loki and Tempo.",
         tr: "Clean Architecture, Domain-Driven Design, test öncelikli geliştirme ve Docker tabanlı CI/CD ile çalışıyorum. Üretim ortamını Grafana, Loki ve Tempo ile izliyorum.",
       },
     ],

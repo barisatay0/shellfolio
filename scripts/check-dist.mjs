@@ -114,6 +114,9 @@ for (const [path, html] of pages) {
 for (const url of listed)
   if (!pages.has(localPath(url)))
     problems.push(`sitemap: ${url} doesn't exist`);
+for (const [, url] of sitemap.matchAll(/<image:loc>([^<]+)/g))
+  if (!exists(localPath(url)))
+    problems.push(`sitemap: image ${url} doesn't exist`);
 if (
   !readFileSync(join(dist, "robots.txt"), "utf8").includes(
     `${origin}/sitemap.xml`,

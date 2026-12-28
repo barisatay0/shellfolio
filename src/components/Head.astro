@@ -53,6 +53,7 @@ const { google, bing } = site.verification;
     <meta property="og:locale:alternate" content={ogLocale[code]} />
   ))}
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image:alt" content={title} />
 
 {google && <meta name="google-site-verification" content={google} />}
 {bing && <meta name="msvalidate.01" content={bing} />}

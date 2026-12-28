@@ -3,11 +3,10 @@ import type { Project } from "./types";
 import vellroomLogo from "../assets/vellroom/logo.png";
 import vellroomCover from "../assets/vellroom/cover.png";
 import courierCover from "../assets/mersin-courier/cover.webp";
-import courierChase from "../assets/mersin-courier/chase.webp";
+import courierRide from "../assets/mersin-courier/ride.webp";
+import courierSea from "../assets/mersin-courier/seafront.webp";
+import courierCafe from "../assets/mersin-courier/cafe.webp";
 import courierMarina from "../assets/mersin-courier/marina.webp";
-import courierNight from "../assets/mersin-courier/night.webp";
-import courierWinter from "../assets/mersin-courier/winter.webp";
-import courierPhone from "../assets/mersin-courier/phone.webp";
 import hearthLogo from "../assets/hearth/logo.png";
 import hearthCover from "../assets/hearth/cover.webp";
 import hearthEnergy from "../assets/hearth/energy.webp";
@@ -103,6 +102,9 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     status: "alpha",
+    source: "closed",
+    free: true,
+    updates: "active",
     since: 2026,
     platforms: {
       en: "Web, Windows, macOS, Linux",
@@ -128,7 +130,7 @@ export const projects: Project[] = [
     icon: "gamepad",
     summary: {
       en: "A first-person courier and life sim on the real streets of Mersin, Türkiye. You start in debt, on a borrowed scooter.",
-      tr: "Mersin'in gerçek sokaklarında geçen, birinci şahıs bir kurye ve yaşam simülasyonu. Borçla ve şirketin scooter'ıyla başlıyorsunuz.",
+      tr: "Mersin'in gerçek sokaklarında geçen, birinci şahıs bakış açılı bir kurye ve yaşam simülasyonu. Borçla ve şirketin scooter'ıyla başlıyorsunuz.",
     },
     story: [
       {
@@ -137,7 +139,7 @@ export const projects: Project[] = [
       },
       {
         en: "The city is my own, so it had to feel right: the palms along the coast road, the marina, the evening light. The streets come from OpenStreetMap and are streamed in around the player as they ride.",
-        tr: "Burası benim şehrim, bu yüzden doğru hissettirmesi gerekiyordu: sahil yolundaki palmiyeler, marina, akşam ışığı. Sokaklar OpenStreetMap'ten geliyor ve siz sürdükçe çevrenizde yükleniyor.",
+        tr: "Burası benim şehrim; Mersin'i bilen biri baktığında tanımalıydı: sahil yolundaki palmiyeler, marina, akşam ışığı. Sokaklar OpenStreetMap'ten geliyor ve siz sürdükçe çevrenizde yükleniyor.",
       },
     ],
     highlights: [
@@ -164,7 +166,7 @@ export const projects: Project[] = [
           tr: "Gece, gündüz ve dört mevsim",
         },
         text: {
-          en: "Rain wets the road and your visor, and the weather changes what people order.",
+          en: "Rain wets the road and your visor, and the season changes what people order.",
           tr: "Yağmur yolu ve vizörünüzü ıslatır, mevsim insanların ne sipariş ettiğini değiştirir.",
         },
       },
@@ -181,7 +183,9 @@ export const projects: Project[] = [
     ],
     stack: ["Godot", "GDScript", "Python", "OpenStreetMap"],
     status: "building",
-    private: true,
+    source: "closed",
+    commercial: true,
+    updates: "active",
     since: 2026,
     platforms: {
       en: "Planned for PC, Android and iOS",
@@ -192,16 +196,23 @@ export const projects: Project[] = [
     cover: {
       src: courierCover,
       alt: {
-        en: "The view from the scooter: handlebar, mirrors and phone, on a street in Mersin at golden hour",
-        tr: "Scooter'dan görünüm: gün batımında bir Mersin sokağında gidon, aynalar ve telefon",
+        en: "A courier in a red helmet on a yellow motorcycle, riding past the palms of Mersin",
+        tr: "Sarı bir motosiklette kırmızı kasklı bir kurye, Mersin'in palmiyeleri önünden geçiyor",
       },
     },
     screens: [
       {
-        src: courierChase,
+        src: courierRide,
         alt: {
-          en: "Riding along a palm-lined boulevard in the evening sun",
-          tr: "Akşam güneşinde palmiyeli bir bulvarda sürüş",
+          en: "Riding a palm-lined boulevard in the evening sun, with the route on the small map",
+          tr: "Akşam güneşinde palmiyeli bulvarda sürüş; rota küçük haritada",
+        },
+      },
+      {
+        src: courierSea,
+        alt: {
+          en: "The seafront at sunset, with its cycle lane and running track",
+          tr: "Gün batımında sahil, bisiklet yolu ve koşu parkuru",
         },
       },
       {
@@ -212,24 +223,10 @@ export const projects: Project[] = [
         },
       },
       {
-        src: courierNight,
+        src: courierCafe,
         alt: {
-          en: "Waiting at a red light at night",
-          tr: "Gece kırmızı ışıkta bekleyiş",
-        },
-      },
-      {
-        src: courierWinter,
-        alt: {
-          en: "Rain drops on the visor on a grey winter day",
-          tr: "Gri bir kış gününde vizörde yağmur damlaları",
-        },
-      },
-      {
-        src: courierPhone,
-        alt: {
-          en: "The in-game phone with its apps",
-          tr: "Uygulamalarıyla oyun içi telefon",
+          en: "People at the tables of a seaside café",
+          tr: "Sahildeki bir kafenin masalarında oturanlar",
         },
       },
     ],
@@ -252,8 +249,8 @@ export const projects: Project[] = [
     },
     story: [
       {
-        en: "Every B2B product needs the same hard parts before its first real feature: tenants that can't see each other's data, sessions, roles, audit logs, storage. Bedest has them from day one, with no `any` in the code and validation on every input.",
-        tr: "Her B2B ürünün ilk gerçek özelliğinden önce aynı zor parçalara ihtiyacı var: birbirinin verisini göremeyen kiracılar, oturumlar, roller, denetim kayıtları, dosya depolama. Bedest bunları ilk günden verir; kodda `any` yoktur ve her girdi doğrulanır.",
+        en: "Every B2B product needs the same hard parts before its first real feature: tenants that can't see each other's data, sessions, roles, audit logs, storage. Bedest has them from day one, with no “any” in the code and validation on every input.",
+        tr: "Her B2B ürünün ilk gerçek özelliğinden önce aynı zor parçalara ihtiyacı var: birbirinin verisini göremeyen kiracılar, oturumlar, roller, denetim kayıtları, dosya depolama. Bedest bunları ilk günden verir; kodda “any” yoktur ve her girdi doğrulanır.",
       },
       {
         en: "It grew into a small family: Bedest for SaaS, Bedest Lite for single-tenant apps, and the shared package bedest-core, all documented at bedest.info.",
@@ -306,7 +303,10 @@ export const projects: Project[] = [
       "WebSocket",
       "Docker",
     ],
-    status: "maintained",
+    status: "live",
+    source: "open",
+    free: true,
+    updates: "occasional",
     since: 2026,
     license: "MIT",
     links: {
@@ -330,8 +330,8 @@ export const projects: Project[] = [
     },
     logo: hearthLogo,
     summary: {
-      en: "A self-hosted smart home: lights, energy, climate, presence and music in one app, with firmware, server and app all my own.",
-      tr: "Kendi sunucunuzda çalışan akıllı ev: ışıklar, enerji, iklim, varlık algılama ve müzik tek uygulamada. Cihaz yazılımı, sunucu ve uygulama tamamen bana ait.",
+      en: "A self-hosted smart home: lights, energy, climate, presence and music in one app, and I built the firmware, the server and the app myself.",
+      tr: "Kendi sunucunuzda çalışan akıllı ev: ışıklar, enerji, iklim, varlık algılama ve müzik tek uygulamada. Cihaz yazılımını, sunucuyu ve uygulamayı kendim geliştirdim.",
     },
     story: [
       {
@@ -387,8 +387,9 @@ export const projects: Project[] = [
       "Claude",
       "Docker",
     ],
-    status: "building",
-    private: true,
+    status: "finished",
+    source: "private",
+    updates: "occasional",
     since: 2026,
     platforms: {
       en: "Own server, web, desktop, ESP32",
@@ -486,7 +487,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ["Python", "GDScript", "MCP", "AI agents", "GitHub Actions"],
-    status: "maintained",
+    status: "live",
+    source: "open",
+    free: true,
+    updates: "occasional",
     since: 2026,
     license: "MIT",
     platforms: { en: "Linux, Windows, macOS", tr: "Linux, Windows, macOS" },
@@ -500,9 +504,10 @@ export const projects: Project[] = [
     },
     video: {
       src: lockstepDemo,
+      date: "2026-12-28",
       label: {
         en: "An agent types a name, drives a car into a parking bay, checks the result and saves it as a test. No sound.",
-        tr: "Ajan bir isim yazar, arabayı park yerine sürer, sonucu denetler ve test olarak kaydeder. Ses yoktur.",
+        tr: "Ajan bir isim yazar, arabayı park yerine sürer, sonucu denetler ve test olarak kaydeder. Videoda ses yok.",
       },
     },
   },
@@ -521,7 +526,7 @@ export const projects: Project[] = [
     story: [
       {
         en: "Every category gets its own answer: skip it, ask first, play it at double speed, mute it or hide the picture. SkipLazier knows the parts from other viewers through SponsorBlock, from chapters, from the site's own skip buttons, or because you marked them.",
-        tr: "Her kategori için ne olacağını siz seçersiniz: atla, önce sor, iki kat hızda oynat, sesini kıs veya görüntüyü gizle. SkipLazier bu bölümleri SponsorBlock ile diğer izleyicilerden, video bölümlerinden, sitenin kendi atlama düğmelerinden veya sizin işaretlediklerinizden öğrenir.",
+        tr: "Her kategori için ne olacağını siz seçersiniz: atla, önce sor, iki kat hızda oynat, sesini kapat veya görüntüyü gizle. SkipLazier bu bölümleri SponsorBlock ile diğer izleyicilerden, video bölümlerinden, sitenin kendi atlama düğmelerinden veya sizin işaretlediklerinizden öğrenir.",
       },
       {
         en: "If nobody has marked a video yet, an AI model of your choice can read its transcript. There is no account and no server of mine in between.",
@@ -530,7 +535,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        title: { en: "Always one key from undo", tr: "Geri almak tek tuş" },
+        title: { en: "Always one key from undo", tr: "Tek tuşla geri alın" },
         text: {
           en: "Press U and the part comes back. It is offered next time, not skipped.",
           tr: "U tuşuna basın, bölüm geri gelsin. Bir dahaki sefere atlanmaz, sorulur.",
@@ -559,8 +564,9 @@ export const projects: Project[] = [
       },
     ],
     stack: ["JavaScript", "Claude", "Playwright"],
-    status: "building",
-    private: true,
+    status: "finished",
+    source: "private",
+    updates: "occasional",
     since: 2026,
     platforms: {
       en: "Chrome, Edge, Brave, Firefox",
@@ -581,12 +587,12 @@ export const projects: Project[] = [
     name: "AI Office Tycoon",
     tagline: {
       en: "a tycoon game about an AI lab",
-      tr: "bir işletme oyunu",
+      tr: "yapay zeka şirketi kurma oyunu",
     },
     icon: "gamepad",
     summary: {
       en: "A pixel-art tycoon game in the browser: start in a garage with three AI agents, train your own model and overtake four rival labs.",
-      tr: "Tarayıcıda çalışan piksel sanatlı bir işletme oyunu: garajda üç yapay zeka ajanıyla başlayın, kendi modelinizi eğitin ve dört rakibi geçin.",
+      tr: "Tarayıcıda çalışan piksel grafikli bir işletme oyunu: garajda üç yapay zeka ajanıyla başlayın, kendi modelinizi eğitin ve dört rakibi geçin.",
     },
     story: [
       {
@@ -626,7 +632,7 @@ export const projects: Project[] = [
     ],
     stack: ["TypeScript", "React", "Vite", "Vitest"],
     status: "finished",
-    private: true,
+    source: "private",
     since: 2026,
     platforms: { en: "Web browser", tr: "Web tarayıcısı" },
     appCategory: "GameApplication",
@@ -681,7 +687,7 @@ export const projects: Project[] = [
     story: [
       {
         en: "bagents watches an issue tracker. A team lead agent plans the change, a developer agent edits only the files in scope, and a reviewer agent checks the diff against the plan before a pull request is opened.",
-        tr: "bagents bir iş takip sistemini izler. Takım lideri ajan değişikliği planlar, geliştirici ajan yalnızca kapsamdaki dosyaları düzenler, inceleyen ajan da pull request açılmadan önce farkı planla karşılaştırır.",
+        tr: "bagents bir iş takip sistemini izler. Takım lideri ajan değişikliği planlar, geliştirici ajan yalnızca kapsamdaki dosyaları düzenler, inceleyen ajan da pull request açılmadan önce değişiklikleri planla karşılaştırır.",
       },
       {
         en: "Language models guess; builds don't. So every change runs through the project's own build or linter, and the errors go back to the developer agent until it passes.",
@@ -690,7 +696,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        title: { en: "Reads code as code", tr: "Kodu kod olarak okur" },
+        title: { en: "Reads code as code", tr: "Kodun yapısını anlar" },
         text: {
           en: "Tree-sitter maps the repository by symbols, so agents see signatures instead of whole files.",
           tr: "Tree-sitter depoyu sembollere göre haritalar; ajanlar tüm dosyalar yerine imzaları görür.",
@@ -700,7 +706,7 @@ export const projects: Project[] = [
         title: { en: "Works with your tools", tr: "Mevcut araçlarla çalışır" },
         text: {
           en: "GitHub, GitLab and Jira for issues; GitHub, GitLab and Forgejo for code, in any mix.",
-          tr: "İşler için GitHub, GitLab ve Jira; kod için GitHub, GitLab ve Forgejo, istenen birleşimde.",
+          tr: "İşler için GitHub, GitLab ve Jira; kod için GitHub, GitLab ve Forgejo, dilediğiniz birleşimde.",
         },
       },
       {
@@ -712,7 +718,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ["Rust", "Tokio", "Tree-sitter", "AI agents", "Docker"],
-    status: "maintained",
+    status: "live",
+    source: "open",
+    free: true,
+    updates: "occasional",
     since: 2026,
     license: "MIT",
     links: { source: "https://github.com/barisatay0/bagents" },
@@ -759,7 +768,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ["Lua", "Neovim"],
-    status: "maintained",
+    status: "live",
+    source: "open",
+    free: true,
+    updates: "occasional",
     since: 2025,
     links: { source: "https://github.com/barisatay0/typenvim" },
     screens: [
@@ -827,7 +839,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ["Astro", "TypeScript", "Tailwind CSS"],
-    status: "maintained",
+    status: "live",
+    source: "open",
+    free: true,
+    updates: "occasional",
     since: 2026,
     license: "MIT",
     links: { source: "https://github.com/barisatay0/shellfolio" },

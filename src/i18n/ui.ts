@@ -48,20 +48,28 @@ const en = {
   "project.status": "Status",
   "project.since": "Since",
   "project.license": "License",
-  "project.platforms": "Runs on",
+  "project.platforms": "Platforms",
   "project.screens": "Screenshots",
   "project.next": "Next project",
+  "project.source": "Source",
+  "project.updates": "Updates",
+  "project.commercial": "Commercial",
   "status.live": "Live",
   "status.alpha": "Live, in alpha",
-  "status.maintained": "Maintained",
   "status.building": "In development",
   "status.finished": "Finished",
-  "project.private": "Private",
-  "project.privateBuilding":
-    "I am still building this one. The code is private and it is not out yet, so there is nothing to open for now.",
-  "project.privateFinished":
-    "This one is finished, but the code is private and it is not published yet.",
-  "project.closed": "Closed source",
+  "source.open": "Open source",
+  "source.closed": "Closed source",
+  "source.private": "Private code",
+  "updates.active": "Frequent",
+  "updates.occasional": "Small ones, now and then",
+  "notice.building": "Still in development, not released yet.",
+  "notice.updated": "Finished, with a small update now and then.",
+  "notice.finished": "Finished.",
+  "notice.commercial":
+    "It is a commercial project and will stay closed source.",
+  "notice.closed": "It will stay closed source.",
+  "notice.private": "The code is not public at the moment.",
 
   "experience.title": "Experience",
   "experience.lead": "Where I work, what I build there and what I studied.",
@@ -70,7 +78,7 @@ const en = {
 
   "skills.title": "Skills",
   "skills.lead":
-    "The tools I work with. Where one appears in a project or a job on this site, it links there.",
+    "The tools I work with. The ones I used in a project or at work link to it.",
 
   "notFound.title": "Page not found",
   "notFound.text":
@@ -98,22 +106,22 @@ const tr: Record<UiKey, string> = {
   "action.copied": "Kopyalandı",
   "action.resume": "Özgeçmiş (PDF)",
   "action.visit": "{name} sitesini aç",
-  "action.docs": "Belgeleri oku",
-  "action.ask": "Bana sorun",
+  "action.docs": "Belgeler",
+  "action.ask": "Bu proje hakkında yazın",
   "action.source": "Kaynak kod",
-  "action.details": "Nasıl çalışıyor",
+  "action.details": "Nasıl çalışıyor?",
   "action.newTab": "(yeni sekmede açılır)",
 
   "palette.open": "Ara",
   "palette.title": "Sitede ara",
   "palette.placeholder": "Sayfa, proje veya işlem",
   "palette.empty": "Eşleşen bir şey yok.",
-  "palette.theme": "Açık / koyu temaya geç",
+  "palette.theme": "Açık veya koyu temaya geç",
   "palette.pages": "Sayfa",
   "palette.projects": "Proje",
   "palette.actions": "İşlem",
 
-  "home.projects": "Seçili projeler",
+  "home.projects": "Öne çıkan projeler",
   "home.allProjects": "Tüm projeler",
   "home.work": "İşim",
   "home.allWork": "Deneyim ve eğitim",
@@ -121,7 +129,7 @@ const tr: Record<UiKey, string> = {
   "home.allSkills": "Tüm yetenekler ve kullandığım yerler",
   "home.contact": "Birlikte bir şey geliştirelim mi?",
   "home.contactText":
-    "Bir iş, bir proje veya buradaki araçlardan biri için yazabilirsiniz. Türkçe ya da İngilizce fark etmez.",
+    "Bir iş teklifi, bir proje ya da buradaki araçlardan biri hakkında yazabilirsiniz. Türkçe de olur, İngilizce de.",
 
   "projects.title": "Projeler",
   "projects.lead":
@@ -132,30 +140,36 @@ const tr: Record<UiKey, string> = {
   "project.status": "Durum",
   "project.since": "Başlangıç",
   "project.license": "Lisans",
-  "project.platforms": "Çalıştığı yerler",
+  "project.platforms": "Platformlar",
   "project.screens": "Ekran görüntüleri",
   "project.next": "Sıradaki proje",
+  "project.source": "Kaynak",
+  "project.updates": "Güncellemeler",
+  "project.commercial": "Ticari",
   "status.live": "Yayında",
-  "status.alpha": "Yayında, alfa sürümü",
-  "status.maintained": "Geliştirilmeye devam ediyor",
-  "status.building": "Üzerinde çalışıyorum",
+  "status.alpha": "Yayında (alfa)",
+  "status.building": "Geliştiriliyor",
   "status.finished": "Tamamlandı",
-  "project.private": "Gizli",
-  "project.privateBuilding":
-    "Bu projeyi hâlâ geliştiriyorum. Kodu gizli ve henüz yayında değil, bu yüzden şimdilik açılacak bir bağlantı yok.",
-  "project.privateFinished":
-    "Bu proje tamamlandı, ancak kodu gizli ve henüz yayınlanmadı.",
-  "project.closed": "Kapalı kaynak",
+  "source.open": "Açık kaynak",
+  "source.closed": "Kapalı kaynak",
+  "source.private": "Kodu gizli",
+  "updates.active": "Sık sık",
+  "updates.occasional": "Arada, küçük çaplı",
+  "notice.building": "Geliştirme sürüyor, henüz yayınlanmadı.",
+  "notice.updated": "Tamamlandı, arada küçük güncellemeler alıyor.",
+  "notice.finished": "Tamamlandı.",
+  "notice.commercial": "Ticari bir proje; kapalı kaynak kalacak.",
+  "notice.closed": "Kapalı kaynak kalacak.",
+  "notice.private": "Kodu şu an herkese açık değil.",
 
   "experience.title": "Deneyim",
-  "experience.lead":
-    "Nerede çalıştığım, orada ne geliştirdiğim ve ne okuduğum.",
+  "experience.lead": "Nerede çalışıyorum, neler geliştiriyorum ve ne okudum.",
   "experience.product": "Üzerinde çalıştığım ürün",
   "experience.education": "Eğitim",
 
   "skills.title": "Yetenekler",
   "skills.lead":
-    "Kullandığım araçlar. Bu sitedeki bir projede veya işte geçenler oraya bağlantı verir.",
+    "Kullandığım teknolojiler. Bir projede ya da işimde geçenler ilgili sayfaya bağlantı verir.",
 
   "notFound.title": "Sayfa bulunamadı",
   "notFound.text":

@@ -42,8 +42,8 @@ Every text has an `en` and a `tr` value, and the type check fails when one is mi
 in `vercel.json`.
 
 The first project is the featured one. A project without a `logo` or `cover` gets a plain placeholder; `icon` picks
-its symbol. Mark a project `private: true` when neither its code nor the product is public: its page then says so and
-offers your email instead of a link.
+its symbol. `status` says how far a project is, `source` whether its code is open, and `commercial` and `updates` complete the
+picture. A project without links explains why and offers your email instead.
 
 ## Commands
 
