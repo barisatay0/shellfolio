@@ -520,60 +520,80 @@ export const projects: Project[] = [
     },
     logo: skipLogo,
     summary: {
-      en: "A Chrome and Firefox extension that skips intros, recaps, sponsors and scenes you would rather not see, on YouTube, Netflix and more.",
-      tr: "YouTube, Netflix ve diğer sitelerde jenerikleri, özetleri, sponsorları ve görmek istemediğiniz sahneleri atlayan Chrome ve Firefox eklentisi.",
+      en: "An open-source Chrome and Firefox extension that skips intros, recaps, sponsors and sensitive scenes on YouTube, Netflix and more.",
+      tr: "YouTube, Netflix ve diğer sitelerde jenerikleri, özetleri, sponsorları ve hassas sahneleri atlayan açık kaynak Chrome ve Firefox eklentisi.",
     },
     story: [
       {
-        en: "Every category gets its own answer: skip it, ask first, play it at double speed, mute it or hide the picture. SkipLazier knows the parts from other viewers through SponsorBlock, from chapters, from the site's own skip buttons, or because you marked them.",
-        tr: "Her kategori için ne olacağını siz seçersiniz: atla, önce sor, iki kat hızda oynat, sesini kapat veya görüntüyü gizle. SkipLazier bu bölümleri SponsorBlock ile diğer izleyicilerden, video bölümlerinden, sitenin kendi atlama düğmelerinden veya sizin işaretlediklerinizden öğrenir.",
+        en: "Every category gets its own action: skip it, ask first, play at 2×, mute, hide the picture or turn it off. SkipLazier works on YouTube, Netflix, Prime Video, Disney+, Crunchyroll, HBO Max, Paramount+, Twitch VODs and most HTML5 players, combining SponsorBlock data, YouTube chapters, the site's own skip buttons and parts you mark yourself.",
+        tr: "Her kategori için kendi işlemini seçersiniz: atla, önce sor, 2× hızda oynat, sesini kapat, görüntüyü gizle veya kapat. SkipLazier; YouTube, Netflix, Prime Video, Disney+, Crunchyroll, HBO Max, Paramount+, Twitch VOD'ları ve çoğu HTML5 oynatıcıda çalışır. SponsorBlock verilerini, YouTube bölümlerini, sitenin kendi atlama düğmelerini ve sizin işaretlediğiniz yerleri birleştirir.",
       },
       {
-        en: "If nobody has marked a video yet, an AI model of your choice can read its transcript. There is no account and no server of mine in between.",
-        tr: "Bir videoyu henüz kimse işaretlemediyse seçtiğiniz bir yapay zeka modeli altyazısını okuyabilir. Hesap yoktur, arada bana ait bir sunucu da yoktur.",
+        en: "If nobody has marked a video yet, an AI model of your choice can read its transcript (with a monthly cap you control, excluding local models) or inspect up to 24 frames when you scan manually with a vision model. There is no account and no server of mine in between.",
+        tr: "Bir videoyu henüz kimse işaretlemediyse seçtiğiniz bir yapay zeka modeli altyazısını okuyabilir (yerel modeller hariç aylık limitiyle) veya görsel destekli bir modelle elle taradığınızda videodan 24 kareye kadar inceleyebilir. Hesap yoktur, arada bana ait bir sunucu da yoktur.",
+      },
+      {
+        en: "It is free, open source under GPL-3.0, and available in English and Turkish with 15 themes, time-saved statistics and import/export. There is no store listing yet, so you can download it from GitHub and load the built dist/chrome or dist/firefox folder directly without building.",
+        tr: "Ücretsizdir, GPL-3.0 lisansıyla açık kaynaktır; İngilizce ve Türkçe arayüz, 15 tema, kazanılan zaman istatistikleri ve içe/dışa aktarma sunar. Henüz mağaza kaydı yoktur; GitHub'dan indirip derleme yapmadan doğrudan dist/chrome veya dist/firefox klasörünü yükleyebilirsiniz.",
       },
     ],
     highlights: [
       {
         title: { en: "Always one key from undo", tr: "Tek tuşla geri alın" },
         text: {
-          en: "Press U and the part comes back. It is offered next time, not skipped.",
-          tr: "U tuşuna basın, bölüm geri gelsin. Bir dahaki sefere atlanmaz, sorulur.",
+          en: "Press U and the part comes back; it is offered next time instead of skipped. Shift+S or ] accepts an offer.",
+          tr: "U tuşuna basın, bölüm geri gelsin; bir dahaki sefere atlanmaz, sorulur. Shift+S veya ] ile öneriyi onaylayın.",
         },
       },
       {
         title: { en: "Mark while you watch", tr: "İzlerken işaretleyin" },
         text: {
-          en: "Shift+A where a part starts, Shift+A where it ends, and it is saved.",
-          tr: "Bölüm başlarken Shift+A, biterken Shift+A; kaydedildi.",
+          en: "Shift+A where a part starts, Shift+A where it ends, pick a category and it is saved to your timeline.",
+          tr: "Bölüm başlarken Shift+A, biterken Shift+A; kategori seçin ve zaman çizelgenize kaydedilsin.",
         },
       },
       {
         title: { en: "Your model, your key", tr: "Kendi modeliniz" },
         text: {
-          en: "Gemini, Groq, Claude, OpenAI, or a local model that costs nothing per scan.",
-          tr: "Gemini, Groq, Claude, OpenAI ya da tarama başına ücreti olmayan yerel bir model.",
+          en: "Gemini, Groq, Claude, OpenAI, or a local server like Ollama or LM Studio that costs nothing per scan.",
+          tr: "Gemini, Groq, Claude, OpenAI ya da tarama başına ücreti olmayan Ollama veya LM Studio gibi yerel bir sunucu.",
         },
       },
       {
         title: { en: "Rules per channel", tr: "Kanala özel kurallar" },
         text: {
-          en: "Never skip on a channel you want to support, or always skip its first seconds.",
-          tr: "Desteklemek istediğiniz kanalda hiç atlamayın ya da ilk saniyelerini hep atlayın.",
+          en: "Never skip on a channel you want to support, or always skip its first or last seconds.",
+          tr: "Desteklemek istediğiniz kanalda hiç atlamayın ya da ilk veya son saniyelerini hep atlayın.",
+        },
+      },
+      {
+        title: { en: "Share and subscribe", tr: "Paylaşın ve abone olun" },
+        text: {
+          en: "Copy a share code for one video, or subscribe to a published JSON list that refreshes once a day.",
+          tr: "Tek bir video için paylaşım kodu kopyalayın ya da günde bir yenilenen paylaşılmış bir JSON listesine abone olun.",
+        },
+      },
+      {
+        title: { en: "Native skip buttons", tr: "Sitenin kendi düğmeleri" },
+        text: {
+          en: "Automatically clicks Skip intro, recaps and optionally Next episode across supported streaming sites.",
+          tr: "Desteklenen platformlarda Jeneriği atla, özet ve isterseniz Sonraki bölüm düğmelerine otomatik tıklar.",
         },
       },
     ],
     stack: ["JavaScript", "Claude", "Playwright"],
-    status: "finished",
-    source: "private",
+    status: "live",
+    source: "open",
+    free: true,
     updates: "occasional",
     since: 2026,
+    license: "GPL-3.0",
     platforms: {
       en: "Chrome, Edge, Brave, Firefox",
       tr: "Chrome, Edge, Brave, Firefox",
     },
     appCategory: "BrowserApplication",
-    links: {},
+    links: { source: "https://github.com/barisatay0/skiplazier" },
     cover: {
       src: skipCover,
       alt: {
@@ -591,32 +611,46 @@ export const projects: Project[] = [
     },
     icon: "gamepad",
     summary: {
-      en: "A pixel-art tycoon game in the browser: start in a garage with three AI agents, train your own model and overtake four rival labs.",
-      tr: "Tarayıcıda çalışan piksel grafikli bir işletme oyunu: garajda üç yapay zeka ajanıyla başlayın, kendi modelinizi eğitin ve dört rakibi geçin.",
+      en: "An open-source pixel-art browser tycoon game: start in a garage with three AI agents, train your own model and overtake four rival labs.",
+      tr: "Tarayıcıda çalışan açık kaynak piksel işletme oyunu: garajda üç yapay zeka ajanıyla başlayın, modelinizi eğitin ve dört rakibi geçin.",
     },
     story: [
       {
-        en: "Tickets come in, and your agents plan, code, review and verify them. Rush and the bugs pile up; three failed builds in a row burn an agent out. Between the salaries and the power bill you still have to find money for the GPUs.",
-        tr: "İşler gelir; ajanlarınız planlar, kodlar, inceler ve doğrular. Acele ederseniz hatalar birikir, art arda üç başarısız derleme bir ajanı tüketir. Maaşlar ve elektrik faturası arasında bir de ekran kartlarına para bulmanız gerekir.",
+        en: "Tickets come in, and your agents plan, code, review and verify them automatically—each role excels at different stages. Rush and bugs pile up; three failed builds in a row burn an agent out, while clean streaks raise your pay. Every agent gets a model (Nano, Standard, Frontier, or your own) and standing instructions trading off speed, bugs, energy and token cost.",
+        tr: "İşler gelir; ajanlarınız otomatik olarak planlar, kodlar, inceler ve doğrular—her rol farklı aşamalarda daha hızlıdır. Acele ederseniz hatalar birikir, art arda üç başarısız derleme bir ajanı tüketir; temiz teslimat serileri ise gelirinizi artırır. Her ajana hız, hata, enerji ve token maliyetini dengeleyen bir model (Nano, Standard, Frontier veya kendi modeliniz) ve kalıcı talimatlar verirsiniz.",
       },
       {
-        en: "Everything runs in the browser, with no server and no real AI behind it.",
-        tr: "Her şey tarayıcıda çalışır; arkasında sunucu da gerçek bir yapay zeka da yoktur.",
+        en: "Every night brings salaries, token bills and power costs, and three nights in debt end the game—unless you take investor funding for a permanent revenue share. Research 15 projects in three branches, click thought bubbles over agents for research or morale, buy GPUs, and move from a garage with 4 desks to a campus with 18.",
+        tr: "Her gece maaşlar, token ve elektrik faturaları kesilir; art arda üç gece borçta kalırsanız oyun biter—gelirden kalıcı pay karşılığı yatırımcı almadığınız sürece. Üç dalda 15 araştırma açın, araştırma veya moral için ajanların düşünce balonlarına tıklayın, ekran kartları alın ve 4 masalı garajdan 18 masalı kampüse geçin.",
+      },
+      {
+        en: "Everything runs locally in the browser with no server, no account, no API key and no real AI behind it, saving progress to local storage. The source is public on GitHub and builds to a static site you can run with npm ci && npm run dev.",
+        tr: "Her şey sunucu, hesap, API anahtarı ve gerçek bir yapay zeka olmadan tamamen tarayıcıda çalışır; ilerleme tarayıcının yerel depolamasına kaydedilir. Kaynak kodu GitHub'da açıktır; npm ci && npm run dev ile yerel olarak çalıştırılabilir veya statik site olarak derlenebilir.",
       },
     ],
     highlights: [
       {
         title: { en: "Six chapters", tr: "Altı bölüm" },
         text: {
-          en: "From a garage with four desks to a campus with eighteen, with 14 awards and three difficulty levels.",
-          tr: "Dört masalı garajdan on sekiz masalı kampüse; 14 ödül ve üç zorluk seviyesi.",
+          en: "From a 4-desk garage to an 18-desk campus and Project Singularity, with 14 awards, three difficulties and a final grade.",
+          tr: "4 masalı garajdan 18 masalı kampüse ve Project Singularity'ye; 14 ödül, üç zorluk seviyesi ve dönem sonu notu.",
         },
       },
       {
         title: { en: "A model of your own", tr: "Kendi modeliniz" },
         text: {
-          en: "Choose what it is good at, how much to test it and what to charge for it.",
-          tr: "Neyde iyi olacağını, ne kadar test edileceğini ve fiyatını siz seçin.",
+          en: "Research the Model Lab, buy GPUs and train new generations—choose strengths, testing depth and price to win subscribers.",
+          tr: "Model Laboratuvarı'nı açın, GPU alın ve yeni nesiller eğitin; güçlü yanları, test derinliğini ve fiyatı belirleyip abone kazanın.",
+        },
+      },
+      {
+        title: {
+          en: "Rival labs & perks",
+          tr: "Rakip laboratuvarlar ve yetenekler",
+        },
+        text: {
+          en: "Four rival labs grow and ship their own models on the market table; agents unlock perks at levels 3, 6 and 9.",
+          tr: "Dört rakip laboratuvar pazar tablosunda büyüyüp kendi modellerini çıkarır; ajanlar 3, 6 ve 9. seviyede yetenek kazanır.",
         },
       },
       {
@@ -625,18 +659,19 @@ export const projects: Project[] = [
           tr: "Oynayan bir botla test edilir",
         },
         text: {
-          en: "A bot plays whole games, so a change to the numbers can't make it unwinnable.",
-          tr: "Bir bot oyunu baştan sona oynar; böylece sayılardaki bir değişiklik oyunu kazanılamaz hale getirmez.",
+          en: "Deterministic simulation with seeded randomness, rule tests, fuzzing and a bot that plays whole games to ensure balance.",
+          tr: "Tohumlu rastgelelikle deterministik simülasyon, kural testleri ve dengeyi doğrulamak için oyunu baştan sona oynayan bir bot.",
         },
       },
     ],
     stack: ["TypeScript", "React", "Vite", "Vitest"],
     status: "finished",
-    source: "private",
+    source: "open",
+    free: true,
     since: 2026,
     platforms: { en: "Web browser", tr: "Web tarayıcısı" },
     appCategory: "GameApplication",
-    links: {},
+    links: { source: "https://github.com/barisatay0/ai-office-game" },
     cover: {
       src: officeCover,
       alt: {
